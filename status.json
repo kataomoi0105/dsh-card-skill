@@ -5,11 +5,11 @@
     "review": [
       "character-stages",
       "variable-systems",
-      "memory-architecture"
+      "memory-architecture",
+      "world-mechanics-and-scenarios",
+      "lorebook-and-prompts"
     ],
     "writing": [
-      "lorebook-and-prompts",
-      "world-mechanics-and-scenarios",
       "cot-design-and-authoring",
       "card-types-and-runtime-dependencies",
       "regex-and-runtime-requirements",
@@ -119,8 +119,9 @@
       "id": "lorebook-and-prompts",
       "class": "B",
       "zh": "世界书与提示词路由",
-      "status": "writing",
-      "upstream": "upstream/tavern-card-builder/references/lorebook-and-prompts.md"
+      "status": "review",
+      "upstream": "upstream/tavern-card-builder/references/lorebook-and-prompts.md",
+      "research": "research/lorebook-and-prompts.md"
     },
     {
       "id": "templates/worldbook-design",
@@ -134,8 +135,9 @@
       "id": "world-mechanics-and-scenarios",
       "class": "B",
       "zh": "世界规则与剧情推进",
-      "status": "writing",
-      "upstream": "upstream/tavern-card-builder/references/world-mechanics-and-scenarios.md"
+      "status": "review",
+      "upstream": "upstream/tavern-card-builder/references/world-mechanics-and-scenarios.md",
+      "research": "research/world-mechanics-and-scenarios.md"
     },
     {
       "id": "memory-architecture",
