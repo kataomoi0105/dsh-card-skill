@@ -7,10 +7,10 @@
       "variable-systems",
       "memory-architecture",
       "world-mechanics-and-scenarios",
-      "lorebook-and-prompts"
+      "lorebook-and-prompts",
+      "cot-design-and-authoring"
     ],
     "writing": [
-      "cot-design-and-authoring",
       "card-types-and-runtime-dependencies",
       "regex-and-runtime-requirements",
       "retrofit-and-text-cards",
@@ -151,9 +151,10 @@
       "id": "cot-design-and-authoring",
       "class": "B",
       "zh": "卡内思维链",
-      "status": "writing",
+      "status": "review",
       "upstream": "upstream/tavern-card-builder/references/cot-design-and-authoring.md",
-      "note": "最长（539 行），原文就是中文"
+      "note": "最长（539 行），原文就是中文",
+      "research": "research/cot-design-and-authoring.md"
     },
     {
       "id": "card-types-and-runtime-dependencies",
