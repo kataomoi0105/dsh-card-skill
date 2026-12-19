@@ -26,15 +26,16 @@
 
 以上是目前已知的差异，不要自行补充未经确认的机制差异。
 
-## 进度看板
+## 进度看板与分工（2026-12-20 起）
 
-- `status.json` 是进度的唯一来源：每份资料的状态（borrowed / review / writing / next / todo / evaluate / done / skip）、研究稿路径、备注。研究稿写完或状态变了，就改这里，再运行 `node tools/build-board.mjs` 重新生成 `board.html`。
-- 研究稿放 `research/<原文件名>.md`，用 TW 原文的英文名；第五节是「验证结果」，每条要么有依据，要么写清为什么没法验证。
-- `upstream/` 是 TW 原文快照，不要改。
+- 范围扩大到 TW 全部 24 个 skill。原文全在 `upstream/<skill>/`（只有 .md）。
+- 每份资料分 A（小修，直接改好放 `skills/<skill>/<原路径>`）、B（要斟酌，review 稿放 `research/<skill>/<原路径>`）、C（ST 专属，先放着）。分类结果在 `research/<skill>/_classify*.json`。
+- 子 agent 的共用规矩：`research/_agent-brief.md`；已查明的 dsh 事实：`research/_dsh-facts.md`。
+- 看板 `board.html` 和 `status.json` 都由 `node tools/build-board.mjs` 自动生成，不要手改。
 
 ## 结构照原版（2026-12-19 用户定）
 
 - 最终 Skill 名字保留 **`tavern-card-builder`**，放 `skills/tavern-card-builder/`，目录和文件名跟原版一一对应：`SKILL.md`、`authoring-detail.md`、`references/<原文件名>.md`、`assets/templates/<原文件名>.md`。
 - A/B/C 只是处理方式的标签，不改变结构。不把一份资料并进另一份，也不新建原版没有的文件；要补的内容写进对应的原文件名里。结论是「不搬」的文件就不建。
 - 原文里资料之间互相引用的链接照原样保留，这样改写版和原版能逐文件对照。
-- 研究稿也照这个结构放：`research/tavern-card-builder/references/<原文件名>.md`。
+- 研究稿也照这个结构放：`research/<skill>/<原路径>`。

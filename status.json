@@ -1,222 +1,232 @@
 {
-  "_说明": "review 看板的数据源。改这里的 status / note，然后运行 node tools/build-board.mjs 重新生成 board.html。status 可选：borrowed 已借入 / review 待你review / writing 正在写 / next 下一个 / todo 待研究 / evaluate 待评估 / done 定稿 / skip 不搬",
-  "updated": "2026-12-19",
-  "current": {
-    "review": [
-      "character-stages",
-      "variable-systems",
-      "memory-architecture",
-      "world-mechanics-and-scenarios",
-      "lorebook-and-prompts",
-      "cot-design-and-authoring",
-      "validation",
-      "creative-authority",
-      "retrofit-and-text-cards",
-      "card-types-and-runtime-dependencies",
-      "regex-and-runtime-requirements",
-      "card-writing",
-      "authoring-workflow"
-    ],
-    "writing": [],
-    "next": ""
+  "_说明": "由 tools/build-board.mjs 自动生成，不要手改。分类结果改 research/<skill>/_classify*.json。",
+  "updated": "2026-12-20",
+  "totals": {
+    "skills": 24,
+    "files": 264,
+    "A 已改好": 0,
+    "A 改写中": 0,
+    "B 等你看": 0,
+    "B 写稿中": 0,
+    "C 先放着": 0,
+    "未分类": 264
   },
-  "items": [
+  "skills": [
     {
-      "id": "SKILL",
-      "class": "入口",
-      "zh": "Skill 入口",
-      "status": "todo",
-      "upstream": "upstream/tavern-card-builder/SKILL.md",
-      "note": "TW 的总入口：四种工作流、四个规划维度。最后写我们自己的 SKILL.md 时参考"
+      "name": "activate-tavernweave-soul",
+      "purpose": "",
+      "total": 10,
+      "A": 0,
+      "B": 0,
+      "C": 0,
+      "?": 10
     },
     {
-      "id": "authoring-detail",
-      "class": "入口",
-      "zh": "资料地图",
-      "status": "todo",
-      "upstream": "upstream/tavern-card-builder/authoring-detail.md",
-      "note": "19 份资料的索引和制卡顺序"
+      "name": "build-work-library",
+      "purpose": "",
+      "total": 4,
+      "A": 0,
+      "B": 0,
+      "C": 0,
+      "?": 4
     },
     {
-      "id": "character-design",
-      "class": "A",
-      "zh": "人物档案",
-      "status": "borrowed",
-      "upstream": "upstream/tavern-card-builder/references/character-design.md",
-      "note": "四层档案 + 弱写法/好写法对照表"
+      "name": "code-quality-workflow",
+      "purpose": "",
+      "total": 5,
+      "A": 0,
+      "B": 0,
+      "C": 0,
+      "?": 5
     },
     {
-      "id": "player-profile-and-agency",
-      "class": "A",
-      "zh": "玩家身份与代写边界",
-      "status": "borrowed",
-      "upstream": "upstream/tavern-card-builder/references/player-profile-and-agency.md"
+      "name": "consult-tavernweave-library",
+      "purpose": "",
+      "total": 126,
+      "A": 0,
+      "B": 0,
+      "C": 0,
+      "?": 126
     },
     {
-      "id": "character-review-and-correction",
-      "class": "A",
-      "zh": "人物演歪诊断",
-      "status": "borrowed",
-      "upstream": "upstream/tavern-card-builder/references/character-review-and-correction.md"
+      "name": "orchestrate-project-blueprint",
+      "purpose": "",
+      "total": 17,
+      "A": 0,
+      "B": 0,
+      "C": 0,
+      "?": 17
     },
     {
-      "id": "material-provenance",
-      "class": "A",
-      "zh": "资料出处追踪",
-      "status": "borrowed",
-      "upstream": "upstream/tavern-card-builder/references/material-provenance.md"
+      "name": "reflect-on-vibe-code-growth",
+      "purpose": "",
+      "total": 2,
+      "A": 0,
+      "B": 0,
+      "C": 0,
+      "?": 2
     },
     {
-      "id": "worldbuilding-design",
-      "class": "A",
-      "zh": "世界观规模",
-      "status": "borrowed",
-      "upstream": "upstream/tavern-card-builder/references/worldbuilding-design.md"
+      "name": "rewrite-natural-prose",
+      "purpose": "",
+      "total": 7,
+      "A": 0,
+      "B": 0,
+      "C": 0,
+      "?": 7
     },
     {
-      "id": "opening-strategies",
-      "class": "A",
-      "zh": "开场白",
-      "status": "borrowed",
-      "upstream": "upstream/tavern-card-builder/references/opening-strategies.md",
-      "note": "写作部分通用；第 3、4 节（动态开场、开场页面）是 ST 机制，定稿时要改"
+      "name": "rolecard-workshop-ops",
+      "purpose": "",
+      "total": 4,
+      "A": 0,
+      "B": 0,
+      "C": 0,
+      "?": 4
     },
     {
-      "id": "templates/character-design",
-      "class": "A",
-      "zh": "人物设计模板",
-      "status": "borrowed",
-      "upstream": "upstream/tavern-card-builder/assets/templates/character-design.md"
+      "name": "shadcn-tailwind-ui",
+      "purpose": "",
+      "total": 3,
+      "A": 0,
+      "B": 0,
+      "C": 0,
+      "?": 3
     },
     {
-      "id": "character-stages",
-      "class": "B",
-      "zh": "人物阶段",
-      "status": "review",
-      "upstream": "upstream/tavern-card-builder/references/character-stages.md",
-      "research": "research/tavern-card-builder/references/character-stages.md",
-      "note": "方法全留；送进模型改用常驻+EJS 或程序开关；升阶借林微"
+      "name": "sillytavern-api-reference",
+      "purpose": "",
+      "total": 3,
+      "A": 0,
+      "B": 0,
+      "C": 0,
+      "?": 3
     },
     {
-      "id": "variable-systems",
-      "class": "B",
-      "zh": "变量系统",
-      "status": "review",
-      "upstream": "upstream/tavern-card-builder/references/variable-systems.md",
-      "research": "research/tavern-card-builder/references/variable-systems.md",
-      "note": "关键发现：前台默认看不到变量当前值"
+      "name": "sillytavern-card-components",
+      "purpose": "",
+      "total": 3,
+      "A": 0,
+      "B": 0,
+      "C": 0,
+      "?": 3
     },
     {
-      "id": "templates/variable-design",
-      "class": "B",
-      "zh": "变量设计模板",
-      "status": "todo",
-      "upstream": "upstream/tavern-card-builder/assets/templates/variable-design.md",
-      "note": "跟 variable-systems 一起定稿"
+      "name": "sillytavern-card-pipeline",
+      "purpose": "",
+      "total": 10,
+      "A": 0,
+      "B": 0,
+      "C": 0,
+      "?": 10
     },
     {
-      "id": "lorebook-and-prompts",
-      "class": "B",
-      "zh": "世界书与提示词路由",
-      "status": "review",
-      "upstream": "upstream/tavern-card-builder/references/lorebook-and-prompts.md",
-      "research": "research/tavern-card-builder/references/lorebook-and-prompts.md"
+      "name": "sillytavern-component-update",
+      "purpose": "",
+      "total": 3,
+      "A": 0,
+      "B": 0,
+      "C": 0,
+      "?": 3
     },
     {
-      "id": "templates/worldbook-design",
-      "class": "B",
-      "zh": "世界书设计模板",
-      "status": "todo",
-      "upstream": "upstream/tavern-card-builder/assets/templates/worldbook-design.md",
-      "note": "跟 lorebook-and-prompts 一起看"
+      "name": "sillytavern-database-rolecards",
+      "purpose": "",
+      "total": 4,
+      "A": 0,
+      "B": 0,
+      "C": 0,
+      "?": 4
     },
     {
-      "id": "world-mechanics-and-scenarios",
-      "class": "B",
-      "zh": "世界规则与剧情推进",
-      "status": "review",
-      "upstream": "upstream/tavern-card-builder/references/world-mechanics-and-scenarios.md",
-      "research": "research/tavern-card-builder/references/world-mechanics-and-scenarios.md"
+      "name": "sillytavern-embedded-ui",
+      "purpose": "",
+      "total": 8,
+      "A": 0,
+      "B": 0,
+      "C": 0,
+      "?": 8
     },
     {
-      "id": "memory-architecture",
-      "class": "B",
-      "zh": "记忆分层",
-      "status": "review",
-      "upstream": "upstream/tavern-card-builder/references/memory-architecture.md",
-      "research": "research/tavern-card-builder/references/memory-architecture.md"
+      "name": "sillytavern-extension-dev",
+      "purpose": "",
+      "total": 3,
+      "A": 0,
+      "B": 0,
+      "C": 0,
+      "?": 3
     },
     {
-      "id": "cot-design-and-authoring",
-      "class": "B",
-      "zh": "卡内思维链",
-      "status": "review",
-      "upstream": "upstream/tavern-card-builder/references/cot-design-and-authoring.md",
-      "note": "最长（539 行），原文就是中文",
-      "research": "research/tavern-card-builder/references/cot-design-and-authoring.md"
+      "name": "sillytavern-media-live2d-runtime",
+      "purpose": "",
+      "total": 3,
+      "A": 0,
+      "B": 0,
+      "C": 0,
+      "?": 3
     },
     {
-      "id": "card-types-and-runtime-dependencies",
-      "class": "C",
-      "zh": "卡类型与运行依赖",
-      "status": "review",
-      "upstream": "upstream/tavern-card-builder/references/card-types-and-runtime-dependencies.md",
-      "research": "research/tavern-card-builder/references/card-types-and-runtime-dependencies.md",
-      "note": "结论：不搬，dsh 有自己的卡分类和依赖管理"
+      "name": "sillytavern-render-regex-pipeline",
+      "purpose": "",
+      "total": 3,
+      "A": 0,
+      "B": 0,
+      "C": 0,
+      "?": 3
     },
     {
-      "id": "regex-and-runtime-requirements",
-      "class": "C",
-      "zh": "正则与脚本要求",
-      "status": "review",
-      "upstream": "upstream/tavern-card-builder/references/regex-and-runtime-requirements.md",
-      "research": "research/tavern-card-builder/references/regex-and-runtime-requirements.md",
-      "note": "结论：不搬，正则和脚本归 dsh 内置 Skill"
+      "name": "sillytavern-rolecard-performance",
+      "purpose": "",
+      "total": 4,
+      "A": 0,
+      "B": 0,
+      "C": 0,
+      "?": 4
     },
     {
-      "id": "retrofit-and-text-cards",
-      "class": "C",
-      "zh": "接手旧卡",
-      "status": "review",
-      "upstream": "upstream/tavern-card-builder/references/retrofit-and-text-cards.md",
-      "note": "结论：挑 4 条搬（延续原作 vs 二创等）",
-      "research": "research/tavern-card-builder/references/retrofit-and-text-cards.md"
+      "name": "sillytavern-rolecard-security",
+      "purpose": "",
+      "total": 3,
+      "A": 0,
+      "B": 0,
+      "C": 0,
+      "?": 3
     },
     {
-      "id": "validation",
-      "class": "C",
-      "zh": "验收分级",
-      "status": "review",
-      "upstream": "upstream/tavern-card-builder/references/validation.md",
-      "note": "结论：挑 4 条搬（人物交付四级、交付报告表等），保留原文件名",
-      "research": "research/tavern-card-builder/references/validation.md"
+      "name": "sillytavern-runtime-debug",
+      "purpose": "",
+      "total": 3,
+      "A": 0,
+      "B": 0,
+      "C": 0,
+      "?": 3
     },
     {
-      "id": "creative-authority",
-      "class": "C",
-      "zh": "决定记录（NEXT.md）",
-      "status": "review",
-      "upstream": "upstream/tavern-card-builder/references/creative-authority.md",
-      "note": "结论：挑 6 条搬（已定/提议/待定/否决四态等），dsh 完全没有",
-      "research": "research/tavern-card-builder/references/creative-authority.md"
+      "name": "tavern-card-builder",
+      "purpose": "",
+      "total": 24,
+      "A": 0,
+      "B": 0,
+      "C": 0,
+      "?": 24
     },
     {
-      "id": "card-writing",
-      "class": "C",
-      "zh": "卡面字段与发布说明",
-      "status": "review",
-      "upstream": "upstream/tavern-card-builder/references/card-writing.md",
-      "research": "research/tavern-card-builder/references/card-writing.md",
-      "note": "结论：挑 4 条搬（示例对话不预写剧情等）"
+      "name": "tw-25d-map-builder",
+      "purpose": "",
+      "total": 5,
+      "A": 0,
+      "B": 0,
+      "C": 0,
+      "?": 5
     },
     {
-      "id": "authoring-workflow",
-      "class": "C",
-      "zh": "整卡流程",
-      "status": "review",
-      "upstream": "upstream/tavern-card-builder/references/authoring-workflow.md",
-      "research": "research/tavern-card-builder/references/authoring-workflow.md",
-      "note": "结论：不搬，dsh 的 create-card 有自己的整卡流程"
+      "name": "worldbook-design-and-writing",
+      "purpose": "",
+      "total": 7,
+      "A": 0,
+      "B": 0,
+      "C": 0,
+      "?": 7
     }
   ]
 }
