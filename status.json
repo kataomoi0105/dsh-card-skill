@@ -8,17 +8,16 @@
       "memory-architecture",
       "world-mechanics-and-scenarios",
       "lorebook-and-prompts",
-      "cot-design-and-authoring"
-    ],
-    "writing": [
-      "card-types-and-runtime-dependencies",
-      "regex-and-runtime-requirements",
-      "retrofit-and-text-cards",
+      "cot-design-and-authoring",
       "validation",
       "creative-authority",
+      "retrofit-and-text-cards",
+      "card-types-and-runtime-dependencies",
+      "regex-and-runtime-requirements",
       "card-writing",
       "authoring-workflow"
     ],
+    "writing": [],
     "next": ""
   },
   "items": [
@@ -160,53 +159,64 @@
       "id": "card-types-and-runtime-dependencies",
       "class": "C",
       "zh": "卡类型与运行依赖",
-      "status": "writing",
-      "upstream": "upstream/tavern-card-builder/references/card-types-and-runtime-dependencies.md"
+      "status": "review",
+      "upstream": "upstream/tavern-card-builder/references/card-types-and-runtime-dependencies.md",
+      "research": "research/card-types-and-runtime-dependencies.md",
+      "note": "结论：不搬，dsh 有自己的卡分类和依赖管理"
     },
     {
       "id": "regex-and-runtime-requirements",
       "class": "C",
       "zh": "正则与脚本要求",
-      "status": "writing",
-      "upstream": "upstream/tavern-card-builder/references/regex-and-runtime-requirements.md"
+      "status": "review",
+      "upstream": "upstream/tavern-card-builder/references/regex-and-runtime-requirements.md",
+      "research": "research/regex-and-runtime-requirements.md",
+      "note": "结论：不搬，正则和脚本归 dsh 内置 Skill"
     },
     {
       "id": "retrofit-and-text-cards",
       "class": "C",
       "zh": "接手旧卡",
-      "status": "writing",
+      "status": "review",
       "upstream": "upstream/tavern-card-builder/references/retrofit-and-text-cards.md",
-      "note": "「延续原作 vs 二创」可能值得搬"
+      "note": "结论：挑 4 条搬（延续原作 vs 二创等），分散并入几份资料",
+      "research": "research/retrofit-and-text-cards.md"
     },
     {
       "id": "validation",
       "class": "C",
       "zh": "验收分级",
-      "status": "writing",
+      "status": "review",
       "upstream": "upstream/tavern-card-builder/references/validation.md",
-      "note": "「格式通过 / 离线测过 / 真酒馆玩过 / 作者认可」分开标，dsh 没有"
+      "note": "结论：挑 4 条搬（人物交付四级、交付报告表等），并入 character-review-and-correction",
+      "research": "research/validation.md"
     },
     {
       "id": "creative-authority",
       "class": "C",
       "zh": "决定记录（NEXT.md）",
-      "status": "writing",
+      "status": "review",
       "upstream": "upstream/tavern-card-builder/references/creative-authority.md",
-      "note": "跨对话接着做卡用得上"
+      "note": "结论：挑 6 条搬（已定/提议/待定/否决四态等），新建 decision-log；dsh 完全没有",
+      "research": "research/creative-authority.md"
     },
     {
       "id": "card-writing",
       "class": "C",
       "zh": "卡面字段与发布说明",
-      "status": "writing",
-      "upstream": "upstream/tavern-card-builder/references/card-writing.md"
+      "status": "review",
+      "upstream": "upstream/tavern-card-builder/references/card-writing.md",
+      "research": "research/card-writing.md",
+      "note": "结论：挑 4 条搬（示例对话不预写剧情等），分散并入几份资料"
     },
     {
       "id": "authoring-workflow",
       "class": "C",
       "zh": "整卡流程",
-      "status": "writing",
-      "upstream": "upstream/tavern-card-builder/references/authoring-workflow.md"
+      "status": "review",
+      "upstream": "upstream/tavern-card-builder/references/authoring-workflow.md",
+      "research": "research/authoring-workflow.md",
+      "note": "结论：不搬，dsh 的 create-card 有自己的整卡流程"
     }
   ]
 }

@@ -63,7 +63,7 @@
 | dsh 静态校验不跑脚本和 MVU | 读了 `card-validation.js` 全文（78 行），第 7 行注释和第 69 行固定 warning |
 | dsh 已有「三种验证」的说法 | 读 `debug-card/SKILL.md:45` 原文 |
 | dsh 有 `user-confirmed` 等四级，但只用于修复经验 | 在 `tavern-plugin/lib`、`packages`、`prompts`、`presets` 下 grep `user-confirmed|runtime-verified`，只命中 `lib/tools/card-reading.js` 和 `packages/dsh-tavern-card-memory/index.js` 两个文件（前端打包文件 client.js 除外）；card-reading.js:42 的工具说明写明是「改卡偏好与错误修复经验」 |
-| dsh 没有「可选未用不算缺」的明文 | 在内置 skills 下 grep「可选|未用|不算缺」无相关命中；只有 polish-card:14 的「只审那一部分」 |
+| dsh 没有「可选未用不算缺」的明文 | 在内置 skills 下 grep「可选|未用|不算缺」，命中的都是字段或参数「可选」的说明，没有讲审查范围的；只有 polish-card:14 的「只审那一部分」 |
 | dsh 不要求每个开场都实机开一局 | grep「每个开场」，命中都在 card-to-mvu / edit-card / card-convert，内容全是写 `<initvar>`，没有逐个实机开局的要求 |
 | dsh 剥掉 MVU CDN 加载 | 读 `tavern-helper-scripts.js:15-50` |
 
