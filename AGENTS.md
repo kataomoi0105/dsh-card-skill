@@ -31,3 +31,10 @@
 - `status.json` 是进度的唯一来源：每份资料的状态（borrowed / review / writing / next / todo / evaluate / done / skip）、研究稿路径、备注。研究稿写完或状态变了，就改这里，再运行 `node tools/build-board.mjs` 重新生成 `board.html`。
 - 研究稿放 `research/<原文件名>.md`，用 TW 原文的英文名；第五节是「验证结果」，每条要么有依据，要么写清为什么没法验证。
 - `upstream/` 是 TW 原文快照，不要改。
+
+## 结构照原版（2026-12-19 用户定）
+
+- 最终 Skill 名字保留 **`tavern-card-builder`**，放 `skills/tavern-card-builder/`，目录和文件名跟原版一一对应：`SKILL.md`、`authoring-detail.md`、`references/<原文件名>.md`、`assets/templates/<原文件名>.md`。
+- A/B/C 只是处理方式的标签，不改变结构。不把一份资料并进另一份，也不新建原版没有的文件；要补的内容写进对应的原文件名里。结论是「不搬」的文件就不建。
+- 原文里资料之间互相引用的链接照原样保留，这样改写版和原版能逐文件对照。
+- 研究稿也照这个结构放：`research/tavern-card-builder/references/<原文件名>.md`。

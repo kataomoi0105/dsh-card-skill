@@ -35,7 +35,7 @@
 
 ## 三、结论
 
-**不搬（0 条）**。整份是正则、脚本、依赖的机制合同，按仓库 `AGENTS.md` 的分工归内置 Skill（create-card、card-to-mvu、tavern-plugin、debug-card），dsh 都已有对应或由宿主接管。character-craft 不碰正则和脚本。
+**不搬（0 条）**。整份是正则、脚本、依赖的机制合同，按仓库 `AGENTS.md` 的分工归内置 Skill（create-card、card-to-mvu、tavern-plugin、debug-card），dsh 都已有对应或由宿主接管。tavern-card-builder（dsh 版） 不碰正则和脚本。
 
 ---
 

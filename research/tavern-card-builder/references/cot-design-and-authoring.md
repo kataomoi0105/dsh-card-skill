@@ -100,7 +100,7 @@
 
 ## 四、改写后的样子（草稿大纲）
 
-将来放在 `skills/character-craft/references/cot-design-and-authoring.md`（和 character-stages、variable-systems 同一个 Skill），预计 70–90 行（原文 539 行）：
+将来放在 `skills/tavern-card-builder/references/cot-design-and-authoring.md`，预计 70–90 行（原文 539 行）：
 
 1. **先弄清三样东西**：模型原生思考 / 卡里的写前检查 / 正文里的角色内心，一张三行表；外加「行为判断、变量判断、计算」各归谁
 2. **要不要写**：先玩；模型反复演歪同一件事，再写一条对应检查。酒馆 `<story_rules>` 已覆盖的不重写

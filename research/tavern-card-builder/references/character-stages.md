@@ -76,7 +76,7 @@
 
 ## 四、改写后的样子（草稿大纲）
 
-将来放在 `skills/character-craft/references/character-stages.md`，预计 80–100 行（原文 252 行）：
+将来放在 `skills/tavern-card-builder/references/character-stages.md`，预计 80–100 行（原文 252 行）：
 
 1. **什么时候需要阶段**：判断标准 + 不需要的例子
 2. **三层写法**：基底 / 差异 / 纠偏，配一个短例子（合租室友，陌生 → 熟络）

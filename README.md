@@ -5,8 +5,8 @@
 ## 目录
 
 - `borrowed/tavernweave/`：借来的原文快照（不改动），含 `SOURCE.md` 来源说明
-- `research/`：B/C 类资料的研究笔记
-- `skills/`：改写好的 dsh-tavern 用户 Skill
+- `research/tavern-card-builder/`：B/C 类资料的研究稿，目录照原版
+- `skills/tavern-card-builder/`：改写好的 dsh-tavern 用户 Skill，名字和结构照原版
 - `LICENSE-TavernWeave.md`：TavernWeave 的许可证原文
 - `AGENTS.md`：给 AI 助手看的说明
 

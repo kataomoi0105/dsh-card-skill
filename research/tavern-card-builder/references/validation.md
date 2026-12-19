@@ -43,7 +43,7 @@
 
 **挑几条搬（4 条，其中 1 条部分搬）**：范围规则、人物交付四级、交付报告表、逐个开场开一局。
 
-放处：并入 `skills/character-craft/references/character-review-and-correction.md`（A 类「人物演歪诊断」）末尾，新开一节「验证分级与交付报告」。建议四级写成：
+放处：**保留原文件名** `skills/tavern-card-builder/references/validation.md`，只写上面要搬的条目；原文里指向其他资料的链接照原样保留。建议四级写成：
 
 | 级 | 叫法 | 什么算达到 | 谁做 |
 |---|---|---|---|

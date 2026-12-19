@@ -34,14 +34,14 @@
 | 先世界书后变量；先定顶层变量块再拆子字段 | — | — | 不在本稿处理 | 归 variable-systems（B 类，已在 review）。 |
 | CoT 放哪 | — | — | 不在本稿处理 | 归 cot-design-and-authoring。 |
 | 搭建顺序（init / unpack / export） | 有自己的流程 | `create-card/SKILL.md:24-32`（创建 → 世界书 → MVU → 美化 → 校验 → 报告） | 不搬 | `tw_card.py` 那套在 dsh 不存在。 |
-| 交接时写清目标、输入、输出、验收 | 有类似：内置 Skill 之间互相指路（如 create-card 选 MVU 时加载 card-to-mvu） | `create-card/SKILL.md:10,28`；`card-to-mvu/SKILL.md:14` | 不搬 | character-craft 只需在 SKILL.md 写「保存、校验、MVU 交给哪个内置 Skill」，仓库 `AGENTS.md` 已定这个分工。 |
+| 交接时写清目标、输入、输出、验收 | 有类似：内置 Skill 之间互相指路（如 create-card 选 MVU 时加载 card-to-mvu） | `create-card/SKILL.md:10,28`；`card-to-mvu/SKILL.md:14` | 不搬 | tavern-card-builder（dsh 版） 只需在 SKILL.md 写「保存、校验、MVU 交给哪个内置 Skill」，仓库 `AGENTS.md` 已定这个分工。 |
 | 作者认可创作 ≠ 允许发布 | 部分有：原地更新卡、删卡都要用户单独同意 | `stage/references/card-convert.md:34,37` | 不搬 | 发布相关的如实原则已在 card-writing 评估里随「发布简介」搬了。 |
 
 ---
 
 ## 三、结论
 
-**不搬（0 条）**。整卡流程 dsh 的 create-card 已经有自己的一套；原文各步骤里有价值的写法分别落在 A 类资料、variable-systems、cot-design-and-authoring、card-writing 的评估里，这里不重复计。将来写 `skills/character-craft/SKILL.md` 时，可以参考原文开头那句「小件直接写」和第 2 节「只定会改结构的选择」来组织入口。
+**不搬（0 条）**。整卡流程 dsh 的 create-card 已经有自己的一套；原文各步骤里有价值的写法分别落在 A 类资料、variable-systems、cot-design-and-authoring、card-writing 的评估里，这里不重复计。将来写 `skills/tavern-card-builder/SKILL.md` 时，可以参考原文开头那句「小件直接写」和第 2 节「只定会改结构的选择」来组织入口。
 
 ---
 

@@ -98,7 +98,7 @@
 
 ## 四、改写后的样子（草稿大纲）
 
-将来放在 `skills/character-craft/references/variable-systems.md`（和 character-stages 同一个 Skill），预计 70–90 行（原文 122 行）：
+将来放在 `skills/tavern-card-builder/references/variable-systems.md`，预计 70–90 行（原文 122 行）：
 
 1. **先聊大块**：顶层大块和顶层键先跟用户确认，再拆子字段；四个自问
 2. **字段合同**：路径、类型、枚举、初值；未知值写法；`$meta.limits` 简表（指向 `card-to-mvu` 的 `mvu-format.md`）

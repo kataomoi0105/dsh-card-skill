@@ -51,11 +51,7 @@
 
 **挑几条搬（4 条，其中 2 条部分搬）**：小件重点表、示例不预写剧情、发布简介如实、条目不放开发备注。
 
-放处：
-- 小件重点表 → `world-mechanics-and-scenarios.md`（B 类）新开「小件」一节；「关系小记」那行指向 `character-stages.md`。
-- 示例不预写剧情 → `character-design.md`（A 类）说话样例那节补一句。
-- 条目不放开发备注 → `lorebook-and-prompts.md`（B 类）。
-- 发布简介 → 跟 validation 的四级放在一起：`character-review-and-correction.md`「验证分级与交付报告」节末尾。
+放处：**保留原文件名** `skills/tavern-card-builder/references/card-writing.md`，只写上面要搬的条目；原文里指向其他资料的链接照原样保留。
 
 ---
 

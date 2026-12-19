@@ -89,7 +89,7 @@
 
 ## 四、改写后的样子（草稿大纲）
 
-将来放在 `skills/character-craft/references/lorebook-and-prompts.md`，预计 60–80 行（原文 71 行 + 模板 124 行）：
+将来放在 `skills/tavern-card-builder/references/lorebook-and-prompts.md`，预计 60–80 行（原文 71 行 + 模板 124 行）：
 
 1. **先数核心角色**：判断标准 + 单人 / 多人两种配法的小表
 2. **dsh 里条目怎么到模型手里**：常驻 / 关键词自动注入（5 条）/ 模型自己查 / 动态常驻，四行表；写法细节指向内置 `create-card` 的 `worldbook-entries.md`，不重复

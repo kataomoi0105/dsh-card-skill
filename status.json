@@ -94,7 +94,7 @@
       "zh": "人物阶段",
       "status": "review",
       "upstream": "upstream/tavern-card-builder/references/character-stages.md",
-      "research": "research/character-stages.md",
+      "research": "research/tavern-card-builder/references/character-stages.md",
       "note": "方法全留；送进模型改用常驻+EJS 或程序开关；升阶借林微"
     },
     {
@@ -103,7 +103,7 @@
       "zh": "变量系统",
       "status": "review",
       "upstream": "upstream/tavern-card-builder/references/variable-systems.md",
-      "research": "research/variable-systems.md",
+      "research": "research/tavern-card-builder/references/variable-systems.md",
       "note": "关键发现：前台默认看不到变量当前值"
     },
     {
@@ -120,7 +120,7 @@
       "zh": "世界书与提示词路由",
       "status": "review",
       "upstream": "upstream/tavern-card-builder/references/lorebook-and-prompts.md",
-      "research": "research/lorebook-and-prompts.md"
+      "research": "research/tavern-card-builder/references/lorebook-and-prompts.md"
     },
     {
       "id": "templates/worldbook-design",
@@ -136,7 +136,7 @@
       "zh": "世界规则与剧情推进",
       "status": "review",
       "upstream": "upstream/tavern-card-builder/references/world-mechanics-and-scenarios.md",
-      "research": "research/world-mechanics-and-scenarios.md"
+      "research": "research/tavern-card-builder/references/world-mechanics-and-scenarios.md"
     },
     {
       "id": "memory-architecture",
@@ -144,7 +144,7 @@
       "zh": "记忆分层",
       "status": "review",
       "upstream": "upstream/tavern-card-builder/references/memory-architecture.md",
-      "research": "research/memory-architecture.md"
+      "research": "research/tavern-card-builder/references/memory-architecture.md"
     },
     {
       "id": "cot-design-and-authoring",
@@ -153,7 +153,7 @@
       "status": "review",
       "upstream": "upstream/tavern-card-builder/references/cot-design-and-authoring.md",
       "note": "最长（539 行），原文就是中文",
-      "research": "research/cot-design-and-authoring.md"
+      "research": "research/tavern-card-builder/references/cot-design-and-authoring.md"
     },
     {
       "id": "card-types-and-runtime-dependencies",
@@ -161,7 +161,7 @@
       "zh": "卡类型与运行依赖",
       "status": "review",
       "upstream": "upstream/tavern-card-builder/references/card-types-and-runtime-dependencies.md",
-      "research": "research/card-types-and-runtime-dependencies.md",
+      "research": "research/tavern-card-builder/references/card-types-and-runtime-dependencies.md",
       "note": "结论：不搬，dsh 有自己的卡分类和依赖管理"
     },
     {
@@ -170,7 +170,7 @@
       "zh": "正则与脚本要求",
       "status": "review",
       "upstream": "upstream/tavern-card-builder/references/regex-and-runtime-requirements.md",
-      "research": "research/regex-and-runtime-requirements.md",
+      "research": "research/tavern-card-builder/references/regex-and-runtime-requirements.md",
       "note": "结论：不搬，正则和脚本归 dsh 内置 Skill"
     },
     {
@@ -179,8 +179,8 @@
       "zh": "接手旧卡",
       "status": "review",
       "upstream": "upstream/tavern-card-builder/references/retrofit-and-text-cards.md",
-      "note": "结论：挑 4 条搬（延续原作 vs 二创等），分散并入几份资料",
-      "research": "research/retrofit-and-text-cards.md"
+      "note": "结论：挑 4 条搬（延续原作 vs 二创等）",
+      "research": "research/tavern-card-builder/references/retrofit-and-text-cards.md"
     },
     {
       "id": "validation",
@@ -188,8 +188,8 @@
       "zh": "验收分级",
       "status": "review",
       "upstream": "upstream/tavern-card-builder/references/validation.md",
-      "note": "结论：挑 4 条搬（人物交付四级、交付报告表等），并入 character-review-and-correction",
-      "research": "research/validation.md"
+      "note": "结论：挑 4 条搬（人物交付四级、交付报告表等），保留原文件名",
+      "research": "research/tavern-card-builder/references/validation.md"
     },
     {
       "id": "creative-authority",
@@ -197,8 +197,8 @@
       "zh": "决定记录（NEXT.md）",
       "status": "review",
       "upstream": "upstream/tavern-card-builder/references/creative-authority.md",
-      "note": "结论：挑 6 条搬（已定/提议/待定/否决四态等），新建 decision-log；dsh 完全没有",
-      "research": "research/creative-authority.md"
+      "note": "结论：挑 6 条搬（已定/提议/待定/否决四态等），dsh 完全没有",
+      "research": "research/tavern-card-builder/references/creative-authority.md"
     },
     {
       "id": "card-writing",
@@ -206,8 +206,8 @@
       "zh": "卡面字段与发布说明",
       "status": "review",
       "upstream": "upstream/tavern-card-builder/references/card-writing.md",
-      "research": "research/card-writing.md",
-      "note": "结论：挑 4 条搬（示例对话不预写剧情等），分散并入几份资料"
+      "research": "research/tavern-card-builder/references/card-writing.md",
+      "note": "结论：挑 4 条搬（示例对话不预写剧情等）"
     },
     {
       "id": "authoring-workflow",
@@ -215,7 +215,7 @@
       "zh": "整卡流程",
       "status": "review",
       "upstream": "upstream/tavern-card-builder/references/authoring-workflow.md",
-      "research": "research/authoring-workflow.md",
+      "research": "research/tavern-card-builder/references/authoring-workflow.md",
       "note": "结论：不搬，dsh 的 create-card 有自己的整卡流程"
     }
   ]

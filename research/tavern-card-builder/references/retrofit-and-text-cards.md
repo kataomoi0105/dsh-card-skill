@@ -40,10 +40,7 @@
 
 **挑几条搬（4 条，其中 3 条部分搬）**：延续 vs 二创（重点）、二创先复制、口吻与开场前提对照、文字状态块写法。
 
-放处：
-- 延续 vs 二创、二创先复制 → 并入新建的 `skills/character-craft/references/decision-log.md`（见 creative-authority 评估），作为「改编范围」一节：开工前记下「锚点（不动）/ 可改 / 不要」三栏，属于决定记录的一部分。
-- 口吻与开场前提对照 → `character-review-and-correction.md`（A 类）。
-- 文字状态块写法 → `variable-systems.md`（B 类）。
+放处：**保留原文件名** `skills/tavern-card-builder/references/retrofit-and-text-cards.md`，只写上面要搬的条目；原文里指向其他资料的链接照原样保留。
 
 ---
 

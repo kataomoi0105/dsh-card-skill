@@ -40,7 +40,7 @@
 
 **挑几条搬（6 条，其中 1 条部分搬）**：决定四态、作者拍板、否决清单、续接流程、以卡为准、愿望停车（含只记一个下一步）。
 
-放处：这是 dsh 完全没有的东西，内容又不属于任何 B 类主题，建议**新建** `skills/character-craft/references/decision-log.md`（决定记录与续接），状态名沿用 material-provenance 的那套，两份互相指一下。
+放处：**保留原文件名** `skills/tavern-card-builder/references/creative-authority.md`，只写上面要搬的条目；原文里指向其他资料的链接照原样保留。这是 dsh 完全没有的东西；状态名沿用 material-provenance 的那套，两份互相指一下（原文本来就有关联）。
 
 **载体要先定**（这是最大的问题）：dsh 用户 Skill 只能打包 SKILL.md 和 Markdown 参考（`create-skill/SKILL.md:29`），记录本身得写在别处。候选：
 
@@ -62,4 +62,4 @@
 | dsh 没有决定记录 / 否决清单 / 续接流程 | 在内置 skills 下 grep「决定记录|已定|待定|否决|续接|以后再说|NEXT」，唯一命中是 `tavern-plugin/references/plugin-api-game.md:46`（插件游戏 API，与制卡无关）；单独 grep「决定」，命中的是 create-card:8,18（用户可交由 Agent 决定 / 功能取舍由用户决定）、script-play、asset-generation 等，都不是决定记录 |
 | `materials/` 目录存在、工作台 Agent 有文件工具 | `ls Tavern/data/data/resources` 看到 cards / materials / presets / scripts / worldbooks；`card-workspace.md:3-4` 写明 read / edit / write 用绝对路径 |
 | `creator_notes` 会被自动写署名 | 读 `card-mcp.js:278-279`、`domain/card-preparation.js:467` |
-| **载体 A 在真实会话里能否用起来**：新会话里 Agent 会不会按 Skill 指示先读这份文件、写进 `materials/` 的 md 会不会被酒馆当成别的资源处理 | **现在没法验证**。需要：character-craft 写好并装进 `Tavern/data/data/skills/`，在卡片工作台开两次会话（第一次让它写记录，第二次说「继续」看它会不会先读）。由用户在酒馆里操作，蒂亚读会话记录对照。 |
+| **载体 A 在真实会话里能否用起来**：新会话里 Agent 会不会按 Skill 指示先读这份文件、写进 `materials/` 的 md 会不会被酒馆当成别的资源处理 | **现在没法验证**。需要：tavern-card-builder（dsh 版） 写好并装进 `Tavern/data/data/skills/`，在卡片工作台开两次会话（第一次让它写记录，第二次说「继续」看它会不会先读）。由用户在酒馆里操作，蒂亚读会话记录对照。 |

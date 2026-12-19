@@ -103,7 +103,7 @@
 
 ## 四、改写后的样子（草稿大纲）
 
-将来放在 `skills/character-craft/references/world-mechanics-and-scenarios.md`，预计 90–110 行（原文 77 行英文，中文加 dsh 说明会稍长）：
+将来放在 `skills/tavern-card-builder/references/world-mechanics-and-scenarios.md`，预计 90–110 行（原文 77 行英文，中文加 dsh 说明会稍长）：
 
 1. **世界法则**：守核心规矩，后果真实，不记账；规矩体现在成功率和后果上，不锁选项。要真随机就声明 AI检定，数是规则算的就用 `dsh.rules`（多写 outcomes 分档、少写 require）
 2. **先选载体**：一张判断表，纯沙盒 / 普通卡 MVU 定幕 / 剧本绑定跟原作 / 剧情图（实验，要开开关）/ 程序型

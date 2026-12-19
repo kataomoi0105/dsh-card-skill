@@ -15,8 +15,25 @@ const items = status.items.map(item => {
   const research = read(item.research)
   if (item.upstream && upstream === null) missing.push(item.upstream)
   if (item.research && research === null) missing.push(item.research)
-  return { ...item, upstreamText: upstream, researchText: research }
+  const path = item.upstream ? item.upstream.replace(/^upstream\/tavern-card-builder\//, '') : item.id
+  return { ...item, path, upstreamText: upstream, researchText: research }
 })
+
+// 原文里互相引用的链接：(xxx.md) → 对应条目 id
+const idOfFile = file => {
+  const name = file.split('/').pop().replace(/\.md$/, '')
+  if (file.includes('templates/')) return 'templates/' + name
+  return name
+}
+for (const item of items) {
+  const ids = new Set()
+  for (const m of (item.upstreamText || '').matchAll(/\]\(([^)#\s]+\.md)(?:#[^)]*)?\)/g)) {
+    if (m[1].includes('../../') || /^\.\.\/(?!assets\/)/.test(m[1])) continue // 指向别的 skill，不算
+    const id = idOfFile(m[1])
+    if (id !== item.id && items.some(x => x.id === id)) ids.add(id)
+  }
+  item.links = [...ids]
+}
 if (missing.length) {
   console.error('找不到这些文件：\n  ' + missing.join('\n  '))
   process.exit(1)
