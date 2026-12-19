@@ -4,15 +4,22 @@
   "current": {
     "review": [
       "character-stages",
-      "variable-systems"
+      "variable-systems",
+      "memory-architecture"
     ],
     "writing": [
       "lorebook-and-prompts",
       "world-mechanics-and-scenarios",
-      "memory-architecture",
-      "cot-design-and-authoring"
+      "cot-design-and-authoring",
+      "card-types-and-runtime-dependencies",
+      "regex-and-runtime-requirements",
+      "retrofit-and-text-cards",
+      "validation",
+      "creative-authority",
+      "card-writing",
+      "authoring-workflow"
     ],
-    "next": "C 类评估（数量待定）"
+    "next": ""
   },
   "items": [
     {
@@ -134,8 +141,9 @@
       "id": "memory-architecture",
       "class": "B",
       "zh": "记忆分层",
-      "status": "writing",
-      "upstream": "upstream/tavern-card-builder/references/memory-architecture.md"
+      "status": "review",
+      "upstream": "upstream/tavern-card-builder/references/memory-architecture.md",
+      "research": "research/memory-architecture.md"
     },
     {
       "id": "cot-design-and-authoring",
@@ -149,21 +157,21 @@
       "id": "card-types-and-runtime-dependencies",
       "class": "C",
       "zh": "卡类型与运行依赖",
-      "status": "evaluate",
+      "status": "writing",
       "upstream": "upstream/tavern-card-builder/references/card-types-and-runtime-dependencies.md"
     },
     {
       "id": "regex-and-runtime-requirements",
       "class": "C",
       "zh": "正则与脚本要求",
-      "status": "evaluate",
+      "status": "writing",
       "upstream": "upstream/tavern-card-builder/references/regex-and-runtime-requirements.md"
     },
     {
       "id": "retrofit-and-text-cards",
       "class": "C",
       "zh": "接手旧卡",
-      "status": "evaluate",
+      "status": "writing",
       "upstream": "upstream/tavern-card-builder/references/retrofit-and-text-cards.md",
       "note": "「延续原作 vs 二创」可能值得搬"
     },
@@ -171,7 +179,7 @@
       "id": "validation",
       "class": "C",
       "zh": "验收分级",
-      "status": "evaluate",
+      "status": "writing",
       "upstream": "upstream/tavern-card-builder/references/validation.md",
       "note": "「格式通过 / 离线测过 / 真酒馆玩过 / 作者认可」分开标，dsh 没有"
     },
@@ -179,7 +187,7 @@
       "id": "creative-authority",
       "class": "C",
       "zh": "决定记录（NEXT.md）",
-      "status": "evaluate",
+      "status": "writing",
       "upstream": "upstream/tavern-card-builder/references/creative-authority.md",
       "note": "跨对话接着做卡用得上"
     },
@@ -187,14 +195,14 @@
       "id": "card-writing",
       "class": "C",
       "zh": "卡面字段与发布说明",
-      "status": "evaluate",
+      "status": "writing",
       "upstream": "upstream/tavern-card-builder/references/card-writing.md"
     },
     {
       "id": "authoring-workflow",
       "class": "C",
       "zh": "整卡流程",
-      "status": "evaluate",
+      "status": "writing",
       "upstream": "upstream/tavern-card-builder/references/authoring-workflow.md"
     }
   ]

@@ -3,261 +3,278 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>dsh-card-skill · review 看板</title>
+<title>Card skill review</title>
+<meta name="claude:search" content="本地 review 看板：把 TavernWeave 制卡资料改写成 dsh-tavern 人物卡 Skill 的进度。首页按「等你看、在写、排队、完成」四列排开资料卡片，点开可读研究稿和原文、写批注并一键复制。类似看板式任务板。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500;600&display=swap">
 <style>
-  :root {
-    --bg: #f6f5f2; --panel: #ffffff; --text: #22211f; --muted: #6f6b64; --line: #e3e0d9;
-    --accent: #b4532a; --code: #f0eee9;
-    --s-borrowed: #3b7a57; --s-review: #b4532a; --s-writing: #7b4bb3; --s-next: #2f6db5;
-    --s-todo: #8a857c; --s-evaluate: #9a7a1f; --s-done: #2d6a4f; --s-skip: #a3a09a;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #1b1a18; --panel: #242320; --text: #ebe8e2; --muted: #a39f96; --line: #3a3833; --accent: #e08158; --code: #2e2c28; }
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.65 "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
-  header { padding: 18px 24px 14px; border-bottom: 1px solid var(--line); background: var(--panel); }
-  header h1 { margin: 0 0 4px; font-size: 19px; font-weight: 650; }
-  .sub { color: var(--muted); font-size: 13px; }
-  .now { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; font-size: 14px; }
-  .now b { font-weight: 600; margin-right: 6px; }
-  .now a { color: var(--accent); cursor: pointer; text-decoration: none; margin-right: 8px; }
-  .now a:hover { text-decoration: underline; }
-  .counts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-  .layout { display: grid; grid-template-columns: 300px 1fr; min-height: calc(100vh - 120px); }
-  nav { border-right: 1px solid var(--line); padding: 10px 0 40px; overflow-y: auto; max-height: calc(100vh - 120px); position: sticky; top: 0; }
-  nav h2 { font-size: 12px; letter-spacing: .06em; color: var(--muted); margin: 16px 18px 6px; font-weight: 600; }
-  nav button { display: flex; align-items: center; gap: 8px; width: 100%; padding: 7px 18px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-  nav button:hover { background: var(--code); }
-  nav button.active { background: var(--code); box-shadow: inset 3px 0 0 var(--accent); }
-  nav .name { flex: 1; min-width: 0; }
-  nav .name small { display: block; color: var(--muted); font-size: 12px; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  nav .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
-  nav .noted { font-size: 11px; color: var(--accent); }
-  .chip { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 12px; color: #fff; white-space: nowrap; }
-  main { padding: 20px 28px 60px; min-width: 0; }
-  .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
-  .head h2 { margin: 0; font-size: 22px; }
-  .head .zh { color: var(--muted); font-size: 16px; }
-  .note { margin: 8px 0 14px; color: var(--muted); }
-  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 16px; }
-  .tabs button { border: 0; background: none; color: var(--muted); font: inherit; padding: 8px 14px; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
-  .tabs button.on { color: var(--text); border-bottom-color: var(--accent); font-weight: 600; }
-  .tabs button:disabled { opacity: .35; cursor: default; }
-  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-  .split > div { min-width: 0; }
-  .split h3.col { font-size: 13px; color: var(--muted); margin: 0 0 8px; font-weight: 600; }
-  .doc { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px 22px; overflow-x: auto; }
-  .doc h1 { font-size: 20px; margin: 4px 0 12px; }
-  .doc h2 { font-size: 17px; margin: 22px 0 8px; padding-top: 10px; border-top: 1px solid var(--line); }
-  .doc h3 { font-size: 15.5px; margin: 18px 0 6px; }
-  .doc h4 { font-size: 15px; margin: 14px 0 4px; }
-  .doc p { margin: 8px 0; }
-  .doc ul, .doc ol { margin: 6px 0; padding-left: 22px; }
-  .doc blockquote { margin: 8px 0; padding: 4px 14px; border-left: 3px solid var(--line); color: var(--muted); }
-  .doc table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 14px; }
-  .doc th, .doc td { border: 1px solid var(--line); padding: 6px 9px; vertical-align: top; text-align: left; }
-  .doc th { background: var(--code); font-weight: 600; }
-  .doc code { background: var(--code); padding: 1px 5px; border-radius: 4px; font: 13px/1.5 Consolas, "Cascadia Mono", monospace; }
-  .doc pre { background: var(--code); padding: 10px 12px; border-radius: 6px; overflow-x: auto; }
-  .doc pre code { background: none; padding: 0; }
-  .doc hr { border: 0; border-top: 1px solid var(--line); margin: 16px 0; }
-  .empty { color: var(--muted); padding: 30px; text-align: center; border: 1px dashed var(--line); border-radius: 10px; }
-  .review { margin-top: 22px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; }
-  .review h3 { margin: 0 0 8px; font-size: 15px; }
-  .review textarea { width: 100%; min-height: 110px; resize: vertical; font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
-  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
-  .btn { border: 1px solid var(--line); background: var(--panel); color: inherit; font: inherit; padding: 5px 12px; border-radius: 6px; cursor: pointer; }
-  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .saved { color: var(--muted); font-size: 13px; }
-  @media (max-width: 900px) {
-    .layout { grid-template-columns: 1fr; }
-    nav { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--line); }
-    .split { grid-template-columns: 1fr; }
-    main { padding: 16px; }
-  }
+:root{color-scheme:light dark;
+  --bg:light-dark(#eef1f6,#070f26);--panel:light-dark(#ffffff,#0f1a3a);--ink:light-dark(#121a2e,#e8ecf6);
+  --muted:light-dark(#5b6478,#9aa5c0);--line:light-dark(#d9dee8,#22305a);--soft:light-dark(#f4f6fa,#14214a);
+  --band:#0b1f4b;--hot:#e0115f;--blue:#3b6fd8;--done:light-dark(#1f2d52,#c9d3ec);--wait:light-dark(#8a93a6,#6f7a96)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Red Hat Text","Segoe UI","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display","Segoe UI","Microsoft YaHei",sans-serif;line-height:1.15;margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+
+/* 顶部色带 */
+.top{background:var(--band);color:#fff;padding-block:clamp(22px,3.5vw,44px) 0}
+.top h1{font-size:clamp(30px,4.6vw,46px);font-weight:700}
+.top p{margin:8px 0 0;color:#b9c4e3;max-width:62ch}
+.figs{display:flex;flex-wrap:wrap;gap:12px 34px;margin-top:22px}
+.fig b{display:block;font:700 clamp(28px,3.6vw,38px)/1 "Red Hat Display",sans-serif}
+.fig span{font-size:14px;color:#b9c4e3}
+.fig.hot b{color:#ff4d8d}
+.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin-top:22px;background:#1b2f66}
+.bar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:#b9c4e3;padding:10px 0 20px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-bottom:22px}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:9px 16px;min-height:44px;cursor:pointer;font-weight:600}
+.top .btn{background:transparent;color:#fff;border-color:#3a5199}
+.btn.hot{background:var(--hot);border-color:var(--hot);color:#fff}
+.msg{font-size:14px;color:#b9c4e3}
+
+/* 看板列 */
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding-block:28px 60px}
+.col h2{font-size:18px;font-weight:700;display:flex;align-items:baseline;gap:8px;margin-bottom:4px}
+.col h2 em{font-style:normal;font-size:14px;color:var(--muted);font-weight:500}
+.col .hint{font-size:13px;color:var(--muted);margin-bottom:12px}
+.col.review h2{color:var(--hot)}
+.cards{display:grid;gap:10px}
+.card{display:block;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 15px;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgb(11 31 75 / .12)}
+.col.review .card{border-color:var(--hot);box-shadow:inset 4px 0 0 var(--hot)}
+.col.writing .card{box-shadow:inset 4px 0 0 var(--blue)}
+.card .zh{font-weight:600;font-size:16px;line-height:1.35}
+.card .id{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.card .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--muted);font-weight:600}
+.tag.k-A{color:#1d7a4f}.tag.k-B{color:var(--blue)}.tag.k-C{color:#a1660a}
+.tag.noted{background:var(--hot);color:#fff}
+.card .note{font-size:13.5px;color:var(--muted);margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.empty{font-size:14px;color:var(--muted);border:1px dashed var(--line);border-radius:12px;padding:16px;text-align:center}
+
+/* 阅读页 */
+.reader{padding-block:20px 80px}
+.back{border:0;background:none;color:var(--hot);font-weight:600;cursor:pointer;padding:10px 0;min-height:44px}
+.rh h2{font-size:clamp(28px,4vw,40px);font-weight:700;overflow-wrap:anywhere}
+.rh .zh{font-size:18px;color:var(--muted);margin-top:4px}
+.rh .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.st{font-size:13px;padding:3px 10px;border-radius:999px;color:#fff;font-weight:600}
+.rh .note{margin-top:12px;max-width:70ch}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:22px 0 18px;overflow-x:auto}
+.tabs button{border:0;background:none;padding:10px 16px;min-height:44px;cursor:pointer;color:var(--muted);border-bottom:3px solid transparent;font-weight:600;flex:none}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--hot)}
+.tabs button:disabled{opacity:.35;cursor:default}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.split h3{font-size:14px;color:var(--muted);margin:0 0 8px;font-weight:600}
+.doc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,2.6vw,30px)}
+.single .doc{max-width:880px}
+.doc h1{font-size:24px;margin:0 0 14px}
+.doc h2{font-size:20px;margin:28px 0 10px;padding-top:14px;border-top:1px solid var(--line)}
+.doc h3{font-size:17px;margin:20px 0 8px}
+.doc h4{font-size:16px;margin:16px 0 6px}
+.doc p{margin:10px 0}
+.doc ul,.doc ol{margin:8px 0;padding-left:24px}
+.doc li{margin:3px 0}
+.doc blockquote{margin:10px 0;padding:8px 14px;border-left:3px solid var(--blue);background:var(--soft);border-radius:0 8px 8px 0;color:var(--muted);font-size:15px}
+.doc .scroll{overflow-x:auto;margin:12px 0}
+.doc table{border-collapse:collapse;width:100%;font-size:14.5px}
+.doc th,.doc td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+.doc th{background:var(--soft);font-weight:600;border-bottom:2px solid var(--line)}
+.doc code{background:var(--soft);padding:1px 6px;border-radius:5px;font:13.5px/1.5 Consolas,"Cascadia Mono",monospace;overflow-wrap:anywhere}
+.doc pre{background:var(--soft);padding:12px 14px;border-radius:8px;overflow-x:auto}
+.doc pre code{background:none;padding:0;overflow-wrap:normal}
+.doc hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+.doc strong{color:var(--ink)}
+.notes{margin-top:26px;background:var(--panel);border:2px solid var(--hot);border-radius:12px;padding:18px 20px;max-width:880px}
+.notes h3{font-size:18px;margin-bottom:8px}
+.notes textarea{width:100%;min-height:130px;resize:vertical;font:16px/1.6 inherit;font-family:inherit;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.saved{font-size:14px;color:var(--muted)}
+
+body.reading .top{padding-block:14px 0}
+body.reading .top h1{font-size:22px}
+body.reading .top p,body.reading .figs,body.reading .bar,body.reading .legend{display:none}
+body.reading .tools{padding:10px 0 14px}
+@media(max-width:1000px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.board{grid-template-columns:minmax(0,1fr)}.doc table{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
 </style>
 </head>
 <body>
-<header>
-  <h1>dsh-card-skill · review 看板</h1>
-  <div class="sub">TavernWeave <code>tavern-card-builder</code> → dsh-tavern 用户 Skill <code>character-craft</code> · 数据更新于 <span id="updated"></span> · 批注只存在这台电脑的浏览器里</div>
-  <div class="now" id="now"></div>
-  <div class="counts" id="counts"></div>
-</header>
-<div class="layout">
-  <nav id="nav"></nav>
-  <main id="main"></main>
-</div>
+<section class="top">
+  <div class="wrap">
+    <h1>人物卡 Skill 改写进度</h1>
+    <p>把 TavernWeave 的 <b>tavern-card-builder</b> 改写成 dsh-tavern 的 <b>character-craft</b>。点任意一张卡片看研究稿、原文，写批注。<span id="updated"></span></p>
+    <div class="figs" id="figs"></div>
+    <div class="bar" id="bar"></div>
+    <div class="legend" id="legend"></div>
+    <div class="tools">
+      <button class="btn hot" id="copyAll">复制全部批注发给 Claude</button>
+      <span class="msg" id="copyMsg">批注只存在这台电脑的浏览器里</span>
+    </div>
+  </div>
+</section>
+<main class="wrap" id="view"></main>
 <script>
+{
 const DATA = /*__DATA__*/null;
-const STATUS = {
-  review:   { label: '待你 review', color: 'var(--s-review)' },
-  writing:  { label: '正在写', color: 'var(--s-writing)' },
-  next:     { label: '下一个', color: 'var(--s-next)' },
-  borrowed: { label: '已借入', color: 'var(--s-borrowed)' },
-  todo:     { label: '待研究', color: 'var(--s-todo)' },
-  evaluate: { label: '待评估', color: 'var(--s-evaluate)' },
-  done:     { label: '定稿', color: 'var(--s-done)' },
-  skip:     { label: '不搬', color: 'var(--s-skip)' }
-};
-const GROUPS = [
-  ['入口', '入口（SKILL.md 与资料地图）'],
-  ['A', 'A 类 · 直接借（写作方法）'],
-  ['B', 'B 类 · 思路可用，机制要换'],
-  ['C', 'C 类 · SillyTavern 专用，按功能评估']
-];
 const KEY = 'dsh-card-skill-board:';
+const ST = {
+  review:{label:'待你 review',col:'review',c:'#e0115f'},
+  writing:{label:'正在写',col:'writing',c:'#3b6fd8'},
+  next:{label:'下一个',col:'queue',c:'#7d8cc4'},
+  todo:{label:'待研究',col:'queue',c:'#8a93a6'},
+  evaluate:{label:'待评估',col:'queue',c:'#b8862a'},
+  borrowed:{label:'已借入',col:'done',c:'#1d7a4f'},
+  done:{label:'定稿',col:'done',c:'#0b1f4b'},
+  skip:{label:'不搬',col:'done',c:'#a3a9b8'}
+};
+const COLS = [
+  ['review','等你看','研究稿写好了，打开读、写批注'],
+  ['writing','在写','子 agent 正在写，写完会移到「等你看」'],
+  ['queue','排队','还没开始研究或评估'],
+  ['done','完成','已借入原文，或已定稿']
+];
+const CLS = {'入口':'入口','A':'A 类','B':'B 类','C':'C 类'};
 const $ = s => document.querySelector(s);
-const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const chip = st => { const s = STATUS[st] || { label: st, color: 'var(--s-todo)' }; return `<span class="chip" style="background:${s.color}">${s.label}</span>`; };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const noteOf = id => localStorage.getItem(KEY + id) || '';
-
-// ---- 简易 Markdown 渲染（标题、表格、列表、引用、代码块、粗体、行内代码、链接文字）----
-function inline(s) {
-  const codes = [];
-  s = s.replace(/`([^`]+)`/g, (_, c) => { codes.push(c); return '\u0000' + (codes.length - 1) + '\u0000'; });
-  s = esc(s)
-    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<span title="$2">$1</span>');
-  return s.replace(/\u0000(\d+)\u0000/g, (_, i) => '<code>' + esc(codes[i]) + '</code>');
-}
-function md(src) {
-  const lines = src.replace(/\r\n/g, '\n').split('\n');
-  let out = '', i = 0;
-  const cells = l => l.trim().replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map(c => inline(c.trim().replace(/\\\|/g, '|')));
-  while (i < lines.length) {
-    const l = lines[i];
-    if (/^```/.test(l)) {
-      const buf = []; i++;
-      while (i < lines.length && !/^```/.test(lines[i])) buf.push(lines[i++]);
-      i++; out += '<pre><code>' + esc(buf.join('\n')) + '</code></pre>'; continue;
-    }
-    const h = l.match(/^(#{1,4})\s+(.*)$/);
-    if (h) { out += `<h${h[1].length}>${inline(h[2])}</h${h[1].length}>`; i++; continue; }
-    if (/^\s*(-{3,}|\*{3,})\s*$/.test(l)) { out += '<hr>'; i++; continue; }
-    if (/^\s*\|/.test(l) && i + 1 < lines.length && /^\s*\|?\s*:?-{2,}/.test(lines[i + 1])) {
-      const head = cells(l); i += 2;
-      let t = '<table><thead><tr>' + head.map(c => `<th>${c}</th>`).join('') + '</tr></thead><tbody>';
-      while (i < lines.length && /^\s*\|/.test(lines[i])) { t += '<tr>' + cells(lines[i]).map(c => `<td>${c}</td>`).join('') + '</tr>'; i++; }
-      out += t + '</tbody></table>'; continue;
-    }
-    if (/^>\s?/.test(l)) {
-      const buf = [];
-      while (i < lines.length && /^>\s?/.test(lines[i])) buf.push(lines[i++].replace(/^>\s?/, ''));
-      out += '<blockquote>' + buf.map(inline).join('<br>') + '</blockquote>'; continue;
-    }
-    if (/^\s*([-*]|\d+\.)\s+/.test(l)) {
-      const ordered = /^\s*\d+\./.test(l), buf = [];
-      while (i < lines.length && /^\s*([-*]|\d+\.)\s+/.test(lines[i])) {
-        let item = lines[i++].replace(/^\s*([-*]|\d+\.)\s+/, '');
-        while (i < lines.length && /^\s{2,}\S/.test(lines[i]) && !/^\s*([-*]|\d+\.)\s+/.test(lines[i])) item += ' ' + lines[i++].trim();
-        buf.push('<li>' + inline(item) + '</li>');
-      }
-      out += (ordered ? '<ol>' : '<ul>') + buf.join('') + (ordered ? '</ol>' : '</ul>'); continue;
-    }
-    if (!l.trim() || /^<!--.*-->$/.test(l.trim())) { i++; continue; }
-    const buf = [l];
-    i++;
-    while (i < lines.length && lines[i].trim() && !/^(#{1,4}\s|```|>|\s*\||\s*([-*]|\d+\.)\s+)/.test(lines[i])) buf.push(lines[i++]);
-    out += '<p>' + buf.map(inline).join(' ') + '</p>';
-  }
-  return out;
-}
-
-// ---- 页面 ----
-let current = null, view = null;
 const byId = id => DATA.items.find(x => x.id === id);
+const st = x => ST[x.status] || ST.todo;
 
-function header() {
-  $('#updated').textContent = DATA.updated;
-  const link = id => byId(id) ? `<a data-go="${esc(id)}">${esc(id)}</a>` : esc(id);
-  const c = DATA.current || {};
-  const list = a => (a && a.length) ? a.map(link).join('') : '<span class="sub">无</span>';
-  $('#now').innerHTML =
-    `<div><b>待你 review</b>${list(c.review)}</div>` +
-    `<div><b>正在写</b>${list(c.writing)}</div>` +
-    `<div><b>下一个</b>${c.next ? link(c.next) : '<span class="sub">无</span>'}</div>`;
-  const counts = {};
-  DATA.items.forEach(x => counts[x.status] = (counts[x.status] || 0) + 1);
-  $('#counts').innerHTML = Object.keys(STATUS).filter(k => counts[k]).map(k => chip(k).replace('</span>', ` ${counts[k]}</span>`)).join('');
+function inline(s){
+  const codes=[];
+  s=s.replace(/`([^`]+)`/g,(_,c)=>{codes.push(c);return '\u0000'+(codes.length-1)+'\u0000'});
+  s=esc(s).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\[([^\]]+)\]\(([^)]+)\)/g,'<span title="$2">$1</span>');
+  return s.replace(/\u0000(\d+)\u0000/g,(_,i)=>'<code>'+esc(codes[i])+'</code>');
 }
-
-function nav() {
-  $('#nav').innerHTML = GROUPS.map(([g, title]) => {
-    const rows = DATA.items.filter(x => x.class === g).map(x => {
-      const s = STATUS[x.status] || {};
-      return `<button data-id="${esc(x.id)}" class="${x.id === current ? 'active' : ''}">
-        <span class="dot" style="background:${s.color}"></span>
-        <span class="name">${esc(x.zh)}<small>${esc(x.id)}</small></span>
-        ${noteOf(x.id) ? '<span class="noted">已批注</span>' : ''}
-      </button>`;
-    }).join('');
-    return rows ? `<h2>${esc(title)}</h2>${rows}` : '';
-  }).join('');
-}
-
-function show(id, v) {
-  const x = byId(id); if (!x) return;
-  current = id;
-  view = v || (x.researchText ? 'split' : 'upstream');
-  location.hash = encodeURIComponent(id);
-  const has = { research: !!x.researchText, upstream: !!x.upstreamText };
-  const tab = (k, label, ok) => `<button data-view="${k}" class="${view === k ? 'on' : ''}" ${ok ? '' : 'disabled'}>${label}</button>`;
-  let body;
-  if (view === 'split') {
-    body = `<div class="split"><div><h3 class="col">研究稿（我们打算怎么改）</h3><div class="doc">${md(x.researchText)}</div></div>
-            <div><h3 class="col">TW 原文</h3><div class="doc">${md(x.upstreamText)}</div></div></div>`;
-  } else if (view === 'research') {
-    body = `<div class="doc">${md(x.researchText)}</div>`;
-  } else {
-    body = x.upstreamText ? `<div class="doc">${md(x.upstreamText)}</div>` : '<div class="empty">没有原文</div>';
+function md(src){
+  const L=src.replace(/\r\n/g,'\n').split('\n');let o='',i=0;
+  const cells=l=>l.trim().replace(/^\||\|$/g,'').split(/(?<!\\)\|/).map(c=>inline(c.trim().replace(/\\\|/g,'|')));
+  const listRe=/^\s*([-*]|\d+\.)\s+/;
+  while(i<L.length){
+    const l=L[i];
+    if(/^```/.test(l)){const b=[];i++;while(i<L.length&&!/^```/.test(L[i]))b.push(L[i++]);i++;o+='<pre><code>'+esc(b.join('\n'))+'</code></pre>';continue}
+    const h=l.match(/^(#{1,4})\s+(.*)$/);
+    if(h){o+=`<h${h[1].length}>${inline(h[2])}</h${h[1].length}>`;i++;continue}
+    if(/^\s*(-{3,}|\*{3,})\s*$/.test(l)){o+='<hr>';i++;continue}
+    if(/^\s*\|/.test(l)&&i+1<L.length&&/^\s*\|?\s*:?-{2,}/.test(L[i+1])){
+      const hd=cells(l);i+=2;let t='<div class="scroll"><table><thead><tr>'+hd.map(c=>`<th>${c}</th>`).join('')+'</tr></thead><tbody>';
+      while(i<L.length&&/^\s*\|/.test(L[i])){t+='<tr>'+cells(L[i]).map(c=>`<td>${c}</td>`).join('')+'</tr>';i++}
+      o+=t+'</tbody></table></div>';continue}
+    if(/^>\s?/.test(l)){const b=[];while(i<L.length&&/^>\s?/.test(L[i]))b.push(L[i++].replace(/^>\s?/,''));o+='<blockquote>'+b.map(inline).join('<br>')+'</blockquote>';continue}
+    if(listRe.test(l)){
+      const ol=/^\s*\d+\./.test(l),b=[];
+      while(i<L.length&&listRe.test(L[i])){let it=L[i++].replace(listRe,'');while(i<L.length&&/^\s{2,}\S/.test(L[i])&&!listRe.test(L[i]))it+=' '+L[i++].trim();b.push('<li>'+inline(it)+'</li>')}
+      o+=(ol?'<ol>':'<ul>')+b.join('')+(ol?'</ol>':'</ul>');continue}
+    if(!l.trim()||/^<!--.*-->$/.test(l.trim())){i++;continue}
+    const b=[l];i++;
+    while(i<L.length&&L[i].trim()&&!/^(#{1,4}\s|```|>|\s*\|)/.test(L[i])&&!listRe.test(L[i]))b.push(L[i++]);
+    o+='<p>'+b.map(inline).join(' ')+'</p>';
   }
-  if (!has.research && x.class === 'B') body = `<div class="empty" style="margin-bottom:16px">还没有研究稿，下面先看原文。</div>` + body;
-  $('#main').innerHTML = `
-    <div class="head"><h2>${esc(x.id)}</h2><span class="zh">${esc(x.zh)}</span>${chip(x.status)}<span class="sub">${esc(x.class)} 类</span></div>
+  return o;
+}
+
+function top(){
+  $('#updated').textContent = ' 数据更新于 ' + DATA.updated + '。';
+  const n = {}; DATA.items.forEach(x => n[x.status] = (n[x.status] || 0) + 1);
+  const colN = k => DATA.items.filter(x => st(x).col === k).length;
+  $('#figs').innerHTML = [
+    ['hot', colN('review'), '份等你看'],
+    ['', colN('writing'), '份正在写'],
+    ['', colN('queue'), '份排队'],
+    ['', colN('done'), '份完成'],
+    ['', DATA.items.length, '份总计']
+  ].map(([c,v,t]) => `<div class="fig ${c}"><b>${v}</b><span>${t}</span></div>`).join('');
+  const order = ['done','borrowed','skip','review','writing','next','evaluate','todo'].filter(k => n[k]);
+  $('#bar').innerHTML = order.map(k => `<i title="${ST[k].label} ${n[k]}" style="width:${n[k]/DATA.items.length*100}%;background:${ST[k].c}"></i>`).join('');
+  $('#legend').innerHTML = order.map(k => `<span style="--c:${ST[k].c}">${ST[k].label} ${n[k]}</span>`).join('');
+}
+
+function card(x){
+  return `<button class="card" data-id="${esc(x.id)}">
+    <div class="zh">${esc(x.zh)}</div>
+    <div class="id">${esc(x.id)}</div>
     ${x.note ? `<div class="note">${esc(x.note)}</div>` : ''}
-    <div class="tabs">${tab('split', '左右对照', has.research && has.upstream)}${tab('research', '研究稿', has.research)}${tab('upstream', 'TW 原文', has.upstream)}</div>
+    <div class="meta"><span class="tag k-${esc(x.class)}">${esc(CLS[x.class] || x.class)}</span>
+      <span class="tag">${esc(st(x).label)}</span>
+      ${noteOf(x.id) ? '<span class="tag noted">已批注</span>' : ''}</div>
+  </button>`;
+}
+
+function home(){
+  const rank = {review:0,writing:0,next:0,evaluate:1,todo:2,borrowed:0,done:0,skip:1};
+  $('#view').innerHTML = '<div class="board">' + COLS.map(([k,title,hint]) => {
+    const list = DATA.items.filter(x => st(x).col === k).sort((a,b) => (rank[a.status]-rank[b.status]) || ('入口ABC'.indexOf(a.class)-'入口ABC'.indexOf(b.class)));
+    return `<section class="col ${k}"><h2>${title}<em>${list.length}</em></h2><div class="hint">${hint}</div>
+      <div class="cards">${list.length ? list.map(card).join('') : '<div class="empty">暂时没有</div>'}</div></section>`;
+  }).join('') + '</div>';
+}
+
+let cur = null, view = null;
+function reader(id, v){
+  const x = byId(id); if(!x) return home();
+  cur = id;
+  const has = {r:!!x.researchText, u:!!x.upstreamText};
+  const wide = innerWidth > 1000;
+  view = v || (has.r ? (wide && has.u ? 'split' : 'r') : 'u');
+  const tab = (k,t,ok) => `<button data-view="${k}" class="${view===k?'on':''}" ${ok?'':'disabled'}>${t}</button>`;
+  let body;
+  if(view === 'split') body = `<div class="split"><div><h3>研究稿：我们打算怎么改</h3><div class="doc">${md(x.researchText)}</div></div><div><h3>TW 原文</h3><div class="doc">${md(x.upstreamText)}</div></div></div>`;
+  else if(view === 'r') body = `<div class="single"><div class="doc">${md(x.researchText)}</div></div>`;
+  else body = `<div class="single">${!has.r && x.class !== 'A' && x.class !== '入口' ? '<div class="empty" style="max-width:880px;margin-bottom:14px">研究稿还没写好，先看原文。</div>' : ''}<div class="doc">${has.u ? md(x.upstreamText) : '没有原文'}</div></div>`;
+  $('#view').innerHTML = `<div class="reader">
+    <button class="back" data-home>← 回到看板</button>
+    <div class="rh"><h2>${esc(x.id)}</h2><div class="zh">${esc(x.zh)}</div>
+      <div class="meta"><span class="st" style="background:${st(x).c}">${esc(st(x).label)}</span><span class="tag k-${esc(x.class)}">${esc(CLS[x.class]||x.class)}</span></div>
+      ${x.note ? `<p class="note">${esc(x.note)}</p>` : ''}</div>
+    <div class="tabs">${tab('split','左右对照',has.r&&has.u)}${tab('r','研究稿',has.r)}${tab('u','TW 原文',has.u)}</div>
     ${body}
-    <div class="review">
-      <h3>我的批注</h3>
-      <textarea id="note" placeholder="哪里看不懂、哪里不同意、想改成什么，直接写在这里。自动保存在本机浏览器。">${esc(noteOf(id))}</textarea>
-      <div class="row">
-        <button class="btn primary" id="copyAll">复制全部批注（发给 Claude）</button>
-        <button class="btn" id="clearOne">清空这条</button>
-        <span class="saved" id="saved"></span>
-      </div>
-    </div>`;
-  nav();
-  window.scrollTo(0, 0);
+    <div class="notes"><h3>我的批注</h3>
+      <textarea id="note" placeholder="哪里看不懂、哪里不同意、想改成什么，写在这里，自动保存。">${esc(noteOf(id))}</textarea>
+      <div class="row"><button class="btn" id="clearOne">清空这条</button><span class="saved" id="saved"></span></div>
+    </div></div>`;
+}
+
+function route(){
+  const id = decodeURIComponent(location.hash.slice(1));
+  const open = !!(id && byId(id));
+  document.body.classList.toggle('reading', open);
+  if(open) reader(id); else home();
+  scrollTo(0, 0);
 }
 
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-id],[data-go],[data-view],#copyAll,#clearOne');
-  if (!t) return;
-  if (t.dataset.id) show(t.dataset.id);
-  else if (t.dataset.go) show(t.dataset.go);
-  else if (t.dataset.view) show(current, t.dataset.view);
-  else if (t.id === 'clearOne') { localStorage.removeItem(KEY + current); show(current, view); }
-  else if (t.id === 'copyAll') {
+  const t = e.target.closest('[data-id],[data-home],[data-view],#copyAll,#clearOne');
+  if(!t) return;
+  if(t.dataset.id) location.hash = encodeURIComponent(t.dataset.id);
+  else if(t.hasAttribute('data-home')) location.hash = '';
+  else if(t.dataset.view) reader(cur, t.dataset.view);
+  else if(t.id === 'clearOne'){ localStorage.removeItem(KEY + cur); reader(cur, view); }
+  else if(t.id === 'copyAll'){
     const notes = DATA.items.filter(x => noteOf(x.id)).map(x => `## ${x.id}（${x.zh}）\n${noteOf(x.id)}`).join('\n\n');
-    const text = notes || '（还没有批注）';
-    const done = () => { $('#saved').textContent = notes ? '已复制，可以直接贴给 Claude' : '还没有批注'; };
-    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => { prompt('复制下面的内容：', text); });
-    else prompt('复制下面的内容：', text);
+    const msg = $('#copyMsg');
+    if(!notes){ msg.textContent = '还没有批注'; return; }
+    const ok = () => msg.textContent = '已复制，直接贴给 Claude';
+    (navigator.clipboard ? navigator.clipboard.writeText(notes) : Promise.reject()).then(ok, () => prompt('复制下面的内容：', notes));
   }
 });
 document.addEventListener('input', e => {
-  if (e.target.id !== 'note') return;
-  const v = e.target.value.trim();
-  if (v) localStorage.setItem(KEY + current, e.target.value); else localStorage.removeItem(KEY + current);
+  if(e.target.id !== 'note') return;
+  if(e.target.value.trim()) localStorage.setItem(KEY + cur, e.target.value); else localStorage.removeItem(KEY + cur);
   $('#saved').textContent = '已保存';
-  nav();
 });
-
-header();
-const start = decodeURIComponent(location.hash.slice(1));
-show(byId(start) ? start : ((DATA.current && DATA.current.review && DATA.current.review[0]) || DATA.items[0].id));
+addEventListener('hashchange', route);
+top();
+route();
+}
 </script>
 </body>
 </html>
