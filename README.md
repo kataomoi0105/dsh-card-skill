@@ -24,3 +24,9 @@ card-types-and-runtime-dependencies、regex-and-runtime-requirements、retrofit-
 ## 许可说明
 
 借入内容遵循 PolyForm Noncommercial 1.0.0，见 `LICENSE-TavernWeave.md`。本仓库仅限非商业使用。
+
+## review 看板
+
+双击 `board.html` 用浏览器打开，不需要服务器。左边按 A/B/C 类列出全部资料，右边可以左右对照「研究稿」和「TW 原文」，底下写批注（存在本机浏览器），写完点「复制全部批注」贴给 Claude。
+
+进度改在 `status.json`，然后在仓库根目录运行 `node tools/build-board.mjs` 重新生成看板。`upstream/` 是 TW 原文快照，供看板对照用。

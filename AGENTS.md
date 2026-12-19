@@ -25,3 +25,9 @@
 - 用 `tavern_validate_card` 校验，不用 `tw_card.py`。
 
 以上是目前已知的差异，不要自行补充未经确认的机制差异。
+
+## 进度看板
+
+- `status.json` 是进度的唯一来源：每份资料的状态（borrowed / review / writing / next / todo / evaluate / done / skip）、研究稿路径、备注。研究稿写完或状态变了，就改这里，再运行 `node tools/build-board.mjs` 重新生成 `board.html`。
+- 研究稿放 `research/<原文件名>.md`，用 TW 原文的英文名；第五节是「验证结果」，每条要么有依据，要么写清为什么没法验证。
+- `upstream/` 是 TW 原文快照，不要改。
