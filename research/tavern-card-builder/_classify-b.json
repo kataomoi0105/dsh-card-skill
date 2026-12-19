@@ -1,0 +1,24 @@
+{
+  "skill": "tavern-card-builder",
+  "part": "B/C 批次（除 7 份 A 类以外的 17 份）",
+  "purpose": "教 Agent 怎么做一张完整的人物卡：从规划、人物与世界书、变量、开场到验收；本批是其中偏平台机制的部分。",
+  "files": [
+    { "path": "SKILL.md", "zh": "制卡总入口", "class": "B", "reason": "分流思路成立，但约六成是 TW 工具链（tw_card.py、兄弟 Skill、蓝绿灯、mvu-fold 三选一），要换成 dsh 内置 Skill 分工", "output": "research/tavern-card-builder/SKILL.md" },
+    { "path": "authoring-detail.md", "zh": "制卡细则与参考索引", "class": "B", "reason": "索引和顺序可保留，新卡默认值（经典字段留空、套件、schema.js）与 dsh 相反或不存在，要重写", "output": "research/tavern-card-builder/authoring-detail.md" },
+    { "path": "assets/templates/variable-design.md", "zh": "变量设计记录表", "class": "B", "reason": "字段必要性、读写方、初始化思路成立；Zod、加载器、生成模式要换成 dsh 的 MVU 原生机制", "output": "research/tavern-card-builder/assets/templates/variable-design.md" },
+    { "path": "assets/templates/worldbook-design.md", "zh": "世界书设计工作表", "class": "B", "reason": "内容地图、认知表可直接用；蓝绿灯、扫描深度、递归、sticky 等配置块在 dsh 里没有一一对应", "output": "research/tavern-card-builder/assets/templates/worldbook-design.md" },
+    { "path": "references/character-stages.md", "zh": "人物阶段", "class": "B", "reason": "三层写法跟平台无关，但把当前阶段送到模型的机制不同（常驻 + EJS，开关接口只给插件）", "output": "research/tavern-card-builder/references/character-stages.md" },
+    { "path": "references/variable-systems.md", "zh": "变量系统", "class": "B", "reason": "设计方法成立；套件、Zod、[mvu_plot] 在 dsh 里不存在，MVU 是原生的，前台看不到变量值", "output": "research/tavern-card-builder/references/variable-systems.md" },
+    { "path": "references/lorebook-and-prompts.md", "zh": "世界书接入与收件人路由", "class": "B", "reason": "目的成立，机制不同：dsh 是常驻 / 注入 / 自查四种到达方式，只有 [mvu_update] / [mvu_code] 两种前缀", "output": "research/tavern-card-builder/references/lorebook-and-prompts.md" },
+    { "path": "references/world-mechanics-and-scenarios.md", "zh": "世界法则与剧情幕", "class": "B", "reason": "方法成立；载体要在 MVU+EJS、剧本绑定、剧情图（默认关）间选，且要避免锁内容", "output": "research/tavern-card-builder/references/world-mechanics-and-scenarios.md" },
+    { "path": "references/memory-architecture.md", "zh": "记忆分层", "class": "B", "reason": "四分法成立，需补 dsh 的摘要、回查、前台看不到变量值等对照", "output": "research/tavern-card-builder/references/memory-architecture.md" },
+    { "path": "references/cot-design-and-authoring.md", "zh": "卡内思维链", "class": "B", "reason": "目的成立；dsh 前台每轮原生思考，没有把卡增量拼进预设的机制，要从「拼装」改成「写几条检查点」", "output": "research/tavern-card-builder/references/cot-design-and-authoring.md" },
+    { "path": "references/card-writing.md", "zh": "卡片字段、小件与发布简介", "class": "B", "reason": "只有小件重点表、示例不预写剧情、简介如实、条目不放开发备注可搬；经典字段留空与 dsh 相反，要斟酌取舍", "output": "research/tavern-card-builder/references/card-writing.md" },
+    { "path": "references/retrofit-and-text-cards.md", "zh": "改旧卡与纯文字状态块", "class": "B", "reason": "延续 vs 二创是 dsh 没有的好做法；检查和复制要换成 dsh 工具，状态块要接 dsh 的展示正则", "output": "research/tavern-card-builder/references/retrofit-and-text-cards.md" },
+    { "path": "references/validation.md", "zh": "整卡验收与交付报告", "class": "B", "reason": "分级验收与交付表成立；tw_card.py 导出、真 ST 导入、CDN 部分不成立，要换成 tavern_validate_card + 用户游玩", "output": "research/tavern-card-builder/references/validation.md" },
+    { "path": "references/creative-authority.md", "zh": "创作决定记录与跨会话续接", "class": "B", "reason": "方法跟平台无关，但 dsh 没有载体，记录放哪里（materials/ 等）要用户拍板", "output": "research/tavern-card-builder/references/creative-authority.md" },
+    { "path": "references/card-types-and-runtime-dependencies.md", "zh": "卡类型与运行依赖", "class": "C", "reason": "整份讲 ST 的 text/mvu_zod/hybrid 分类、Zod、CDN 依赖链；dsh 由宿主接管、有自己的卡分法。已有研究稿保持原样", "output": null },
+    { "path": "references/regex-and-runtime-requirements.md", "zh": "正则、脚本与运行要求", "class": "C", "reason": "整份是 ST 正则 / 酒馆助手脚本 / CDN 的运行合同，dsh 由内置 Skill（create-card、tavern-plugin、debug-card）覆盖。已有研究稿保持原样", "output": null },
+    { "path": "references/authoring-workflow.md", "zh": "整卡制作流程", "class": "C", "reason": "流程骨架绑在 tw_card.py init/unpack/export 上，dsh 的 create-card 已有自己的一套，有价值的写法已散入其他稿。已有研究稿保持原样", "output": null }
+  ]
+}

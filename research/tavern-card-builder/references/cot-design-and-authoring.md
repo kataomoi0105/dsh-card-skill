@@ -1,5 +1,18 @@
 # cot-design-and-authoring 研究稿（卡内思维链）
 
+> B 类 · 原文：upstream/tavern-card-builder/references/cot-design-and-authoring.md（539 行，中文）
+
+## 一页看懂
+- **这是做什么的**：让模型写之前先过几个检查点（角色知道什么、这轮推进什么、别替玩家行动），而不是一句「请深入思考」。
+- **它怎么做到的**：预设放一套主思维链，卡只写增量，按条件把模块拼进预设；有一整套模块库和打分写法。
+- **在 dsh 里差在哪**：dsh 前台 DeepSeek 每轮本身就开原生思考；酒馆没有「把卡里增量缝进预设」的机制，预设和卡各在固定位置原样发出，写多了会重复。
+- **建议怎么改**：539 行压到 70–90 行：只讲卡里写几条能检查的条件，放后置指令、常驻 + EJS 或 `[mvu_update]`，不要求模型把思考写进正文。
+- **要你决定的**：
+  1. 要不要给卡写 CoT？建议先玩，模型反复演歪同一件事再补一条对应检查。
+  2. Gemini 前台有没有原生思考查不出来（请求记录不含最终参数），先按 DeepSeek 的情况写，可以吗？
+
+---
+
 > 状态：草稿，等用户 review
 > 原文：TavernWeave `skills/tavern-card-builder/references/cot-design-and-authoring.md`（539 行，中文）；同目录 `lorebook-and-prompts.md` 第 5 节（条件 CoT 模块与预设拼接，10 行，内容是本文第 6 节的缩写）
 > dsh-tavern 机制依据：知识笔记 `DSH系统提示词与酒馆替换机制.md`、`酒馆请求标签对照表.md`、`预设前中后段与用法.md`；内置 `create-card/references/worldbook-entries.md`；代码 `tavern-plugin\lib\` 下 `runtime-preset-lifecycle.js`、`foreground-orchestration-strategies.js`、`tool-protocol-enforcement.js`、`background-agent-task.js`、`display-source.js`；真实请求记录 `Tavern\data\data\model-requests\`

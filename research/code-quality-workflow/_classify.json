@@ -1,0 +1,41 @@
+{
+  "skill": "code-quality-workflow",
+  "purpose": "写代码时的质量流程：审查、扫描、判断要不要重构、授权后最小改动、验证。",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "zh": "代码质量工作流入口",
+      "class": "C",
+      "reason": "面向代码仓库，依赖 merge_audit_reports.py、check_patch_scope.py 和 git，对做卡用处小。",
+      "output": null
+    },
+    {
+      "path": "references/audit-and-sweep.md",
+      "zh": "审查与扫描",
+      "class": "C",
+      "reason": "代码审查的证据标准、P0-P3 严重度和 JSON 报告格式，依赖 python 合并脚本；对做卡用处小。",
+      "output": null
+    },
+    {
+      "path": "references/gate-change-verify.md",
+      "zh": "判断、改动、验证",
+      "class": "C",
+      "reason": "重构判断矩阵、补丁范围检查、回滚，依赖 check_patch_scope.py 和 git；对做卡用处小。",
+      "output": null
+    },
+    {
+      "path": "references/architecture-review.md",
+      "zh": "架构审查",
+      "class": "B",
+      "reason": "「角色卡」一节的整卡体检思路适合做卡，但细节是 ST 视角，要按 dsh 的 MVU、世界书、静态校验重列；软件一节对做卡用处小。",
+      "output": "research/code-quality-workflow/references/architecture-review.md"
+    },
+    {
+      "path": "references/finish-mode.md",
+      "zh": "收尾模式",
+      "class": "A",
+      "reason": "「一次只冻结一个可见问题加一个退出条件」，纯方法，跟平台无关，贴合分小步做事，无需改动。",
+      "output": "skills/code-quality-workflow/references/finish-mode.md"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "skill": "consult-tavernweave-library",
+  "part": "references/st-guides A0 A2 A3 A4 A5 A6 B1 B2",
+  "purpose": "TavernWeave 的资料查阅库：把酒馆（ST）机制、写卡方法、设计资料整理成可按需翻阅的参考手册",
+  "files": [
+    { "path": "references/st-guides/A0_驾驭工程从零搭建检查单.md", "zh": "驾驭工程从零搭建检查单", "class": "A", "reason": "讲怎么给 AI 助手搭规则、记忆、验证、版本恢复，与平台无关，无需改动", "output": "skills/consult-tavernweave-library/references/st-guides/A0_驾驭工程从零搭建检查单.md" },
+    { "path": "references/st-guides/A2_角色卡格式规范.md", "zh": "角色卡格式规范", "class": "B", "reason": "V2/V3、character_book、regex_scripts 与 dsh 通用，但 PNG 读写、Tavern Helper、cfMvuVarGroups 不适用，dsh 另有 dsh_tavern 等扩展字段，要斟酌取舍", "output": "research/consult-tavernweave-library/references/st-guides/A2_角色卡格式规范.md" },
+    { "path": "references/st-guides/A3_世界书优化.md", "zh": "世界书优化", "class": "B", "reason": "dsh 实现了关键词、分组、递归的子集，但前台靠 query_lorebook 查、有 auto/prefix/tail 通道，sticky、向量化等没有对应，位置语义不同", "output": "research/consult-tavernweave-library/references/st-guides/A3_世界书优化.md" },
+    { "path": "references/st-guides/A4_提示词与预设.md", "zh": "提示词与预设", "class": "B", "reason": "Chat Completion 预设结构 dsh 能读，但 dsh 有固定 story_rules、原生思考，没有 CoT 拼接机制，Text Completion 部分无对应", "output": "research/consult-tavernweave-library/references/st-guides/A4_提示词与预设.md" },
+    { "path": "references/st-guides/A5_渲染管线与宏.md", "zh": "渲染管线与宏", "class": "B", "reason": "宏引擎同源可用，但渲染走 iframe/舞台，registerMacro 被拒绝，DOMPurify 与 messageFormatter 部分不适用", "output": "research/consult-tavernweave-library/references/st-guides/A5_渲染管线与宏.md" },
+    { "path": "references/st-guides/A6_正则机制.md", "zh": "正则机制", "class": "B", "reason": "正则字段与判定 dsh 对齐、可用度最高，但执行管线时序与流式显示在 dsh 里需重写确认；拿不准 A 还是 B 选 B", "output": "research/consult-tavernweave-library/references/st-guides/A6_正则机制.md" },
+    { "path": "references/st-guides/B1_变量更新规则.md", "zh": "变量更新规则（MVU）", "class": "B", "reason": "dsh 是原生 MVU（initvar + mvu_submit_update + $meta.limits），不用 Zod schema.js、不从 CDN 加载，前台默认看不到变量值，与文中机制差异大", "output": "research/consult-tavernweave-library/references/st-guides/B1_变量更新规则.md" },
+    { "path": "references/st-guides/B2_STScript与QuickReplies.md", "zh": "STScript 与 QuickReplies", "class": "C", "reason": "STScript 和 Quick Replies 是 ST 独有功能；dsh 里没找到 QuickReply 实现，开场页 slash 命令只接受 /send … | /trigger，executeSlashCommandsWithOptions 标为缺失", "output": null }
+  ]
+}

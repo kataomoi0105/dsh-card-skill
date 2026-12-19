@@ -1,5 +1,16 @@
 # memory-architecture 研究稿（记忆分层）
 
+> B 类 · 原文：upstream/tavern-card-builder/references/memory-architecture.md（28 行，英文）
+
+## 一页看懂
+- **这是做什么的**：分清「哪种东西该放哪种记忆」，别把什么都塞进同一个地方。
+- **它怎么做到的**：四个地方：世界书（不变的设定）、MVU 变量（会变要准的数）、聊天摘要（发生过的事）、聊天历史回查。
+- **在 dsh 里差在哪**：dsh 基本对得上：压缩默认手动，压缩时看不到世界书，前台看不到变量当前值，另有 `tavern_recall_history` 回查原文；普通卡不能控制摘要写什么，程序记忆只有插件型卡才有。
+- **建议怎么改**：保留四分法，补一张 dsh 对照表和「配合压缩怎么写卡」几条（设定只放世界书、别把流水账堆进 MVU 数组）。
+- **要你决定的**：无，按建议改。
+
+---
+
 > 状态：草稿，等用户 review
 > 原文：TavernWeave `skills/tavern-card-builder/references/memory-architecture.md`（28 行，英文）
 > 参考：flizzywine/dshcard-linwei（林微 v2.0）的 `README.md`「日程系统」一节、`mvu-plugin/timeline-store.mjs`、`mvu-plugin/appointments.mjs`（只读，没运行）

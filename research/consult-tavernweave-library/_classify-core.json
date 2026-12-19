@@ -1,0 +1,657 @@
+{
+  "skill": "consult-tavernweave-library",
+  "purpose": "TavernWeave 的资料总入口：教你先判断该去哪个 Skill、写之前先对检查单，再按需查指南、设计与动效资料库；还带大白话沟通规则",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "zh": "查阅库入口",
+      "class": "B",
+      "reason": "路由与交接的思路 dsh 也需要，但整套依赖脚本、route-map.json、HTML 挑选器，dsh 只能带 Markdown，要重写成纯文字目录",
+      "output": "research/consult-tavernweave-library/SKILL.md"
+    },
+    {
+      "path": "references/communication-and-guidance.md",
+      "zh": "大白话与引导规则",
+      "class": "A",
+      "reason": "写作与沟通方法，跟平台无关；只删掉了依赖脚本和全局指令文件的“挡位保存”段落",
+      "output": "skills/consult-tavernweave-library/references/communication-and-guidance.md"
+    },
+    {
+      "path": "references/frontend-design-quality.md",
+      "zh": "前端设计质量标准",
+      "class": "A",
+      "reason": "设计与评审方法，跟平台无关；仅把“真实 SillyTavern 检查”换成 dsh-tavern",
+      "output": "skills/consult-tavernweave-library/references/frontend-design-quality.md"
+    },
+    {
+      "path": "references/guidance-examples.md",
+      "zh": "引导示例",
+      "class": "A",
+      "reason": "教学对话示例，跟平台无关；只改了“挡位长期保存”两三句",
+      "output": "skills/consult-tavernweave-library/references/guidance-examples.md"
+    },
+    {
+      "path": "references/library-usage.md",
+      "zh": "库路由与收据",
+      "class": "C",
+      "reason": "全文讲 route-map.json、query-library.mjs 查询脚本和收据格式，dsh 带不了脚本和 JSON，没有对应物",
+      "output": null
+    },
+    {
+      "path": "references/plugin-runtime.md",
+      "zh": "插件执行合同",
+      "class": "C",
+      "reason": "针对 dots 云端、Codex 插件、本机连接和 node 脚本检查，dsh 没有这套宿主",
+      "output": null
+    },
+    {
+      "path": "references/sillytavern-runtime-foundations.md",
+      "zh": "酒馆运行通识",
+      "class": "B",
+      "reason": "入门骨架在 dsh 也成立，但蓝灯绿灯、@D 深度、Zod+模型吐补丁的 MVU 与 dsh 机制不同，要重写",
+      "output": "research/consult-tavernweave-library/references/sillytavern-runtime-foundations.md"
+    },
+    {
+      "path": "references/design-wiki/C4与ADR.md",
+      "zh": "C4与ADR",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/C4与ADR.md"
+    },
+    {
+      "path": "references/design-wiki/CJK排印与竖排.md",
+      "zh": "CJK排印与竖排",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/CJK排印与竖排.md"
+    },
+    {
+      "path": "references/design-wiki/COLRv1与增量字体.md",
+      "zh": "COLRv1与增量字体",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/COLRv1与增量字体.md"
+    },
+    {
+      "path": "references/design-wiki/CRDT与local-first.md",
+      "zh": "CRDT与local-first",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/CRDT与local-first.md"
+    },
+    {
+      "path": "references/design-wiki/CSP与Trusted Types.md",
+      "zh": "CSP与Trusted Types",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/CSP与Trusted Types.md"
+    },
+    {
+      "path": "references/design-wiki/CSS平台2026.md",
+      "zh": "CSS平台2026",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/CSS平台2026.md"
+    },
+    {
+      "path": "references/design-wiki/DORA五项与SLO.md",
+      "zh": "DORA五项与SLO",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/DORA五项与SLO.md"
+    },
+    {
+      "path": "references/design-wiki/Feed与Schema.org.md",
+      "zh": "Feed与Schema.org",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/Feed与Schema.org.md"
+    },
+    {
+      "path": "references/design-wiki/GraphQL与异步事件合同.md",
+      "zh": "GraphQL与异步事件合同",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/GraphQL与异步事件合同.md"
+    },
+    {
+      "path": "references/design-wiki/HTMX与超媒体.md",
+      "zh": "HTMX与超媒体",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/HTMX与超媒体.md"
+    },
+    {
+      "path": "references/design-wiki/HTTP3与QUIC.md",
+      "zh": "HTTP3与QUIC",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/HTTP3与QUIC.md"
+    },
+    {
+      "path": "references/design-wiki/HTTP合同与问题详情.md",
+      "zh": "HTTP合同与问题详情",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/HTTP合同与问题详情.md"
+    },
+    {
+      "path": "references/design-wiki/Iceberg与湖仓.md",
+      "zh": "Iceberg与湖仓",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/Iceberg与湖仓.md"
+    },
+    {
+      "path": "references/design-wiki/JPEG XL与HDR静图.md",
+      "zh": "JPEG XL与HDR静图",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料，无需改动",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/JPEG XL与HDR静图.md"
+    },
+    {
+      "path": "references/design-wiki/JS Temporal.md",
+      "zh": "JS Temporal",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/JS Temporal.md"
+    },
+    {
+      "path": "references/design-wiki/JSON Schema与Protobuf.md",
+      "zh": "JSON Schema与Protobuf",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/JSON Schema与Protobuf.md"
+    },
+    {
+      "path": "references/design-wiki/Kubernetes工作负载.md",
+      "zh": "Kubernetes工作负载",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/Kubernetes工作负载.md"
+    },
+    {
+      "path": "references/design-wiki/Lit与自定义元素.md",
+      "zh": "Lit与自定义元素",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/Lit与自定义元素.md"
+    },
+    {
+      "path": "references/design-wiki/MCP与A2A.md",
+      "zh": "MCP与A2A",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料，无需改动",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/MCP与A2A.md"
+    },
+    {
+      "path": "references/design-wiki/MVU变量闭环.md",
+      "zh": "MVU变量闭环",
+      "class": "B",
+      "reason": "目的成立，但 dsh 是原生 MVU（<initvar>、后台 mvu_submit_update、无 Zod、无 CDN），与原页的模型吐补丁方案不同",
+      "output": "research/consult-tavernweave-library/references/design-wiki/MVU变量闭环.md"
+    },
+    {
+      "path": "references/design-wiki/OAuth与OIDC.md",
+      "zh": "OAuth与OIDC",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/OAuth与OIDC.md"
+    },
+    {
+      "path": "references/design-wiki/OMNI正则与data属性选择器.md",
+      "zh": "OMNI正则与data属性选择器",
+      "class": "C",
+      "reason": "卡A OMNI 青框绿框依赖楼内 <UpdateVariable> 与 ST 净化，dsh 变量更新不进楼层",
+      "output": null
+    },
+    {
+      "path": "references/design-wiki/ORM三面.md",
+      "zh": "ORM三面",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/ORM三面.md"
+    },
+    {
+      "path": "references/design-wiki/OpenAPI与Arazzo.md",
+      "zh": "OpenAPI与Arazzo",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/OpenAPI与Arazzo.md"
+    },
+    {
+      "path": "references/design-wiki/PWA与存储配额.md",
+      "zh": "PWA与存储配额",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/PWA与存储配额.md"
+    },
+    {
+      "path": "references/design-wiki/Postgres与多租户.md",
+      "zh": "Postgres与多租户",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/Postgres与多租户.md"
+    },
+    {
+      "path": "references/design-wiki/Prometheus与OpenMetrics.md",
+      "zh": "Prometheus与OpenMetrics",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/Prometheus与OpenMetrics.md"
+    },
+    {
+      "path": "references/design-wiki/Redis与日志队列.md",
+      "zh": "Redis与日志队列",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/Redis与日志队列.md"
+    },
+    {
+      "path": "references/design-wiki/SBOM与SLSA.md",
+      "zh": "SBOM与SLSA",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/SBOM与SLSA.md"
+    },
+    {
+      "path": "references/design-wiki/Saga三义与补偿.md",
+      "zh": "Saga三义与补偿",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/Saga三义与补偿.md"
+    },
+    {
+      "path": "references/design-wiki/SharedWorker与Web Locks.md",
+      "zh": "SharedWorker与Web Locks",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/SharedWorker与Web Locks.md"
+    },
+    {
+      "path": "references/design-wiki/Signals与TC39.md",
+      "zh": "Signals与TC39",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/Signals与TC39.md"
+    },
+    {
+      "path": "references/design-wiki/Tailwind与原子CSS.md",
+      "zh": "Tailwind与原子CSS",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/Tailwind与原子CSS.md"
+    },
+    {
+      "path": "references/design-wiki/TanStack查询与路由.md",
+      "zh": "TanStack查询与路由",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/TanStack查询与路由.md"
+    },
+    {
+      "path": "references/design-wiki/WASI与组件模型.md",
+      "zh": "WASI与组件模型",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/WASI与组件模型.md"
+    },
+    {
+      "path": "references/design-wiki/Web Push与角标.md",
+      "zh": "Web Push与角标",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/Web Push与角标.md"
+    },
+    {
+      "path": "references/design-wiki/WebRTC信令边界.md",
+      "zh": "WebRTC信令边界",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/WebRTC信令边界.md"
+    },
+    {
+      "path": "references/design-wiki/WebXR与glTF.md",
+      "zh": "WebXR与glTF",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/WebXR与glTF.md"
+    },
+    {
+      "path": "references/design-wiki/Web性能与INP.md",
+      "zh": "Web性能与INP",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/Web性能与INP.md"
+    },
+    {
+      "path": "references/design-wiki/WinterTC与服务器JS.md",
+      "zh": "WinterTC与服务器JS",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/WinterTC与服务器JS.md"
+    },
+    {
+      "path": "references/design-wiki/gRPC与Connect.md",
+      "zh": "gRPC与Connect",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/gRPC与Connect.md"
+    },
+    {
+      "path": "references/design-wiki/git挂载与远程真身.md",
+      "zh": "git挂载与远程真身",
+      "class": "C",
+      "reason": "卡A 的 git-mount 薄壳+blob 真身，ST 专属热修方案",
+      "output": null
+    },
+    {
+      "path": "references/design-wiki/世界书注入路径.md",
+      "zh": "世界书注入路径",
+      "class": "B",
+      "reason": "目的成立，但 ST 的 position/depth/order 字段表在 dsh 换成常驻/非常驻/动态与 channel",
+      "output": "research/consult-tavernweave-library/references/design-wiki/世界书注入路径.md"
+    },
+    {
+      "path": "references/design-wiki/世界书缓存排序.md",
+      "zh": "世界书缓存排序",
+      "class": "B",
+      "reason": "保护提示词前缀缓存的目的在 dsh 成立，但排序字段和门禁脚本不同，改用 channel",
+      "output": "research/consult-tavernweave-library/references/design-wiki/世界书缓存排序.md"
+    },
+    {
+      "path": "references/design-wiki/中文设计系统.md",
+      "zh": "中文设计系统",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/中文设计系统.md"
+    },
+    {
+      "path": "references/design-wiki/事件溯源与CQRS.md",
+      "zh": "事件溯源与CQRS",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/事件溯源与CQRS.md"
+    },
+    {
+      "path": "references/design-wiki/入口外壳与HUD宿主.md",
+      "zh": "入口外壳与HUD宿主",
+      "class": "C",
+      "reason": "悬浮球、抽屉、浮窗挂 ST 宿主 document，dsh 没有这套宿主",
+      "output": null
+    },
+    {
+      "path": "references/design-wiki/创意工坊与安全契约.md",
+      "zh": "创意工坊与安全契约",
+      "class": "C",
+      "reason": "TW 创意工坊网站与契约 1.1.0，dsh 没有工坊",
+      "output": null
+    },
+    {
+      "path": "references/design-wiki/前端架构名词与取舍.md",
+      "zh": "前端架构名词与取舍",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/前端架构名词与取舍.md"
+    },
+    {
+      "path": "references/design-wiki/功能开关与OpenFeature.md",
+      "zh": "功能开关与OpenFeature",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/功能开关与OpenFeature.md"
+    },
+    {
+      "path": "references/design-wiki/动画库与动效管线.md",
+      "zh": "动画库与动效管线",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/动画库与动效管线.md"
+    },
+    {
+      "path": "references/design-wiki/十二因素与CAP.md",
+      "zh": "十二因素与CAP",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/十二因素与CAP.md"
+    },
+    {
+      "path": "references/design-wiki/可观测与OpenTelemetry.md",
+      "zh": "可观测与OpenTelemetry",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/可观测与OpenTelemetry.md"
+    },
+    {
+      "path": "references/design-wiki/后端架构名词与工坊对照.md",
+      "zh": "后端架构名词与工坊对照",
+      "class": "C",
+      "reason": "讲 TW 创意工坊后端架构与行业名词的对照，dsh 无此服务",
+      "output": null
+    },
+    {
+      "path": "references/design-wiki/向量检索入口.md",
+      "zh": "向量检索入口",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/向量检索入口.md"
+    },
+    {
+      "path": "references/design-wiki/媒体库路径.md",
+      "zh": "媒体库路径",
+      "class": "C",
+      "reason": "卡A/卡B 的 media_library.js 与 data-cz-media-*，卡专属脚本",
+      "output": null
+    },
+    {
+      "path": "references/design-wiki/媒体格式与编解码.md",
+      "zh": "媒体格式与编解码",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/媒体格式与编解码.md"
+    },
+    {
+      "path": "references/design-wiki/实时基建与Durable Objects.md",
+      "zh": "实时基建与Durable Objects",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/实时基建与Durable Objects.md"
+    },
+    {
+      "path": "references/design-wiki/小手机与宿主桥.md",
+      "zh": "小手机与宿主桥",
+      "class": "C",
+      "reason": "怪谈小手机挂 ST 宿主 body 的做法，dsh 没有对应宿主",
+      "output": null
+    },
+    {
+      "path": "references/design-wiki/开局页路径.md",
+      "zh": "开局页路径",
+      "class": "B",
+      "reason": "一次性开局页的原则成立，但提交必须用 dsh 认的 /send …|/trigger 写法",
+      "output": "research/consult-tavernweave-library/references/design-wiki/开局页路径.md"
+    },
+    {
+      "path": "references/design-wiki/打包回封路径.md",
+      "zh": "打包回封路径",
+      "class": "C",
+      "reason": "TW 工坊的 workflow.mjs pack 回封流程，dsh 无此工具",
+      "output": null
+    },
+    {
+      "path": "references/design-wiki/打印CSS与邮件HTML.md",
+      "zh": "打印CSS与邮件HTML",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/打印CSS与邮件HTML.md"
+    },
+    {
+      "path": "references/design-wiki/控制中心与状态栏.md",
+      "zh": "控制中心与状态栏",
+      "class": "B",
+      "reason": "状态栏一半成立（<mvu-status/>、Mvu.getMvuData），控制中心一半在 dsh 没有完整对应物",
+      "output": "research/consult-tavernweave-library/references/design-wiki/控制中心与状态栏.md"
+    },
+    {
+      "path": "references/design-wiki/文档站生成器.md",
+      "zh": "文档站生成器",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/文档站生成器.md"
+    },
+    {
+      "path": "references/design-wiki/斜杠命令与宿主发送链.md",
+      "zh": "斜杠命令与宿主发送链",
+      "class": "C",
+      "reason": "讲 ST 的 /setinput、#send_but 与酒馆助手发送链；dsh 只认 /send|/trigger，另见开局页兼容笔记",
+      "output": null
+    },
+    {
+      "path": "references/design-wiki/无头组件与根节点.md",
+      "zh": "无头组件与根节点",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/无头组件与根节点.md"
+    },
+    {
+      "path": "references/design-wiki/无障碍与包容设计.md",
+      "zh": "无障碍与包容设计",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/无障碍与包容设计.md"
+    },
+    {
+      "path": "references/design-wiki/构建链与Vite.md",
+      "zh": "构建链与Vite",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/构建链与Vite.md"
+    },
+    {
+      "path": "references/design-wiki/桌面壳Electron Tauri.md",
+      "zh": "桌面壳Electron Tauri",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/桌面壳Electron Tauri.md"
+    },
+    {
+      "path": "references/design-wiki/概念分级.md",
+      "zh": "概念分级",
+      "class": "C",
+      "reason": "讲 TW 概念库自己的目录分层，与 dsh 做卡无关",
+      "output": null
+    },
+    {
+      "path": "references/design-wiki/测试与视觉回归.md",
+      "zh": "测试与视觉回归",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/测试与视觉回归.md"
+    },
+    {
+      "path": "references/design-wiki/消息渲染与正则管线.md",
+      "zh": "消息渲染与正则管线",
+      "class": "B",
+      "reason": "正则字段与展示/送模两轨成立，但变量同步块不进楼层，OMNI 接力和 ST 净化细节不适用",
+      "output": "research/consult-tavernweave-library/references/design-wiki/消息渲染与正则管线.md"
+    },
+    {
+      "path": "references/design-wiki/状态机与SCXML.md",
+      "zh": "状态机与SCXML",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/状态机与SCXML.md"
+    },
+    {
+      "path": "references/design-wiki/站内搜索与Pagefind.md",
+      "zh": "站内搜索与Pagefind",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/站内搜索与Pagefind.md"
+    },
+    {
+      "path": "references/design-wiki/组件库registry与recipe.md",
+      "zh": "组件库registry与recipe",
+      "class": "C",
+      "reason": "TW 模块化组件库的 registry/recipe 与 node 脚本，dsh 无此工具",
+      "output": null
+    },
+    {
+      "path": "references/design-wiki/虚拟列表.md",
+      "zh": "虚拟列表",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/虚拟列表.md"
+    },
+    {
+      "path": "references/design-wiki/行动选项桥.md",
+      "zh": "行动选项桥",
+      "class": "C",
+      "reason": "卡A 的 options_bridge.js 改写 #send_textarea，依赖 ST 输入框",
+      "output": null
+    },
+    {
+      "path": "references/design-wiki/表单与combobox.md",
+      "zh": "表单与combobox",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/表单与combobox.md"
+    },
+    {
+      "path": "references/design-wiki/视觉CSS与设计token.md",
+      "zh": "视觉CSS与设计token",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/视觉CSS与设计token.md"
+    },
+    {
+      "path": "references/design-wiki/角色卡DOM与挂载点.md",
+      "zh": "角色卡DOM与挂载点",
+      "class": "C",
+      "reason": "卡A/卡B 的 data-* 挂载点协议，ST 消息楼专属",
+      "output": null
+    },
+    {
+      "path": "references/design-wiki/角色卡前端名词中英对照.md",
+      "zh": "角色卡前端名词中英对照",
+      "class": "C",
+      "reason": "卡A/卡B 前端口语总表，绑定 ST 与酒馆助手的叫法",
+      "output": null
+    },
+    {
+      "path": "references/design-wiki/角色卡升格.md",
+      "zh": "角色卡升格",
+      "class": "C",
+      "reason": "TW 工坊的卡升格流程（层序与脚本），依赖 tw_card 类工具",
+      "output": null
+    },
+    {
+      "path": "references/design-wiki/角色卡技术路径总图.md",
+      "zh": "角色卡技术路径总图",
+      "class": "C",
+      "reason": "TW 自家三张稳定卡（卡A/卡B/怪谈）的整体技术地图，全是 ST + 酒馆助手 + 卡内文件名",
+      "output": null
+    },
+    {
+      "path": "references/design-wiki/边缘缓存与SWR.md",
+      "zh": "边缘缓存与SWR",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/边缘缓存与SWR.md"
+    },
+    {
+      "path": "references/design-wiki/通行密钥规范入口.md",
+      "zh": "通行密钥规范入口",
+      "class": "A",
+      "reason": "跟平台无关的行业技术资料；文末有 TW 工坊/酒馆 iframe 映射段，dsh 不适用，不影响正文",
+      "output": "skills/consult-tavernweave-library/references/design-wiki/通行密钥规范入口.md"
+    },
+    {
+      "path": "references/design-wiki/酒馆宿主与iframe分层.md",
+      "zh": "酒馆宿主与iframe分层",
+      "class": "B",
+      "reason": "先认窗的思想成立，但 ST 私有 DOM 表、TH 注入清单只有部分对应 dsh 的 frame 规则",
+      "output": "research/consult-tavernweave-library/references/design-wiki/酒馆宿主与iframe分层.md"
+    }
+  ]
+}

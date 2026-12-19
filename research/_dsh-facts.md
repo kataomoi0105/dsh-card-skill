@@ -8,6 +8,14 @@
 - dsh-tavern 是跑在 DeepSeek Harness 上、兼容 SillyTavern 卡格式的酒馆。前台写正文的模型默认是 DeepSeek（也能接 Gemini 等）。有「卡片工作台」，里面的 Agent 用工具改卡。
 - 内置 Skill（`SK`）：create-card、edit-card、card-to-mvu、card-to-program-driven、create-dsh-card、polish-card、debug-card、script-play、stage、tavern-plugin、create-skill、create-writing-skill。建卡、保存、校验、MVU、舞台、插件都由它们负责。
 - 用户 Skill：一个文件夹，`SKILL.md`（frontmatter：name、description，可选 metadata.tavern.purpose）+ `references/*.md`，只能打包 Markdown（`SK\create-skill\SKILL.md:29`）。装在 `DATA\skills\<name>\`。
+- 用户 Skill 默认可以被用户手动调用（frontmatter `user-invocable: false` 才关；`/skill` 调用路径见 `TP\lib\domain\play-skill-context.js:58-69`、`TP\lib\domain\tavern-skills.js:225`）。但没有「自定义斜杠命令带参数」这种机制，`/soul on` 这类口令要靠 Skill 正文里约定的说法。
+- 卡片工作台 Agent 有文件工具 `read` / `edit` / `write`（要绝对路径，资源根目录下）和终端（从资源目录启动），所以能在 `DATA\resources\materials\` 等处写任意 md 文件（`TP\prompts\card-workspace.md:4-6`）。
+- 后台 agent 任务有联网工具 `web_search`，开了 web_fetch 时还有 `web_fetch`（`TP\lib\background-agent-task.js:444-449`）。前台游玩模型没有。
+- 安全：dsh 默认受信任会话（`trustedCardMode` 默认开），卡页面同源、没有 sandbox、能访问 `parent`（`SK\stage\references\page-contract.md:214-215`）；含 `plugins/` 的 `.dshcard` 在本机运行，权限和普通插件一样（`SK\tavern-plugin\references\plugin-api.md:106`）。审别人的卡要当作可执行程序看。
+- 正则两个作用标志都没开时，dsh 在显示层和提示词层都应用（`TP\lib\domain\tavern-regex-engine.js:98-99`），跟 ST 说法不同。关键词注入只从非常驻条目里选（`TP\lib\domain\worldbook-recall.js:440,454`）。
+- dsh 没有可用的 HTML 清理器：helper 里的 `DOMPurify.sanitize` 只是占位，原样返回字符串（`TP\packages\dsh-tavern-STcontext\lib\helper-browser.mjs:121`）。卡内前端显示模型或玩家写的文字，一律用 textContent 或自己转义。
+- 不支持多角色群聊：`openGroupChat` 在兼容诊断里标为 missing（`TP\lib\domain\tavern-compatibility-diagnostics.js:6`）。
+- 舞台页面「不依赖外部网络资源」（`SK\stage\references\page-contract.md:217`），CDN 版 Tailwind 等外部库不能用。
 - 工作台工具：`tavern_update_card`、`tavern_lorebook`、`tavern_update_preset`、`tavern_validate_card`（只做静态格式校验，不跑脚本和 MVU 结算，`TP\prompts\card-workspace.md`）、`tavern_apply_mvu`、`tavern_mvu_overview`、`tavern_copy_card`、`tavern_read_skill_reference`。游玩时前台有 `query_lorebook`、`tavern_read_variables`、`tavern_check`、`tavern_memory`、`tavern_recall_history`。
 
 ## 世界书

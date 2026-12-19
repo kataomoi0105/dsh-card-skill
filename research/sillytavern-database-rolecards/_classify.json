@@ -1,0 +1,34 @@
+{
+  "skill": "sillytavern-database-rolecards",
+  "purpose": "把卡当小数据库来设计：多张表、稳定主键、迁移，以及读数据的界面怎么同步。",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "zh": "入口",
+      "class": "B",
+      "reason": "目的成立，但 Zod/schema.js 要换成 dsh 的 <initvar>、$meta 与 stateMigrations",
+      "output": "research/sillytavern-database-rolecards/SKILL.md"
+    },
+    {
+      "path": "references/rolecard-data-model.md",
+      "zh": "数据模型",
+      "class": "B",
+      "reason": "固定表/动态表/主键/迁移原则适用，实现要换成 dsh 的 extensible、limits、迁移声明",
+      "output": "research/sillytavern-database-rolecards/references/rolecard-data-model.md"
+    },
+    {
+      "path": "references/floor-and-ui-binding.md",
+      "zh": "楼层存储与界面绑定",
+      "class": "B",
+      "reason": "每层楼快照和面板读取一致，但前台看不到变量值、写入者有三种，需重写",
+      "output": "research/sillytavern-database-rolecards/references/floor-and-ui-binding.md"
+    },
+    {
+      "path": "references/worldbook-target-state-contract.md",
+      "zh": "世界书目标与状态消费者",
+      "class": "B",
+      "reason": "别名不等于身份、占位哨兵等思想通用，但依赖 E03/E07 与 UID 体系，要换成 query_lorebook 说法",
+      "output": "research/sillytavern-database-rolecards/references/worldbook-target-state-contract.md"
+    }
+  ]
+}

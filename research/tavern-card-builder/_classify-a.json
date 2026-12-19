@@ -1,0 +1,13 @@
+{
+  "skill": "tavern-card-builder",
+  "purpose": "带你一步步做一张完整的角色扮演卡（设计人物、世界、开场、变量、校验）的总流程 skill",
+  "files": [
+    { "path": "references/character-design.md", "zh": "人物档案设计", "class": "A", "reason": "写法为主，仅把 ST/mvu_zod/蓝绿灯换成 dsh 说法", "output": "skills/tavern-card-builder/references/character-design.md" },
+    { "path": "references/player-profile-and-agency.md", "zh": "玩家档案与代写边界", "class": "A", "reason": "方法为主，Preset 换成 dsh 前台预设，删 ST 技能引用", "output": "skills/tavern-card-builder/references/player-profile-and-agency.md" },
+    { "path": "references/character-review-and-correction.md", "zh": "人物审查与纠偏", "class": "A", "reason": "诊断方法与平台无关，替换蓝绿灯/D0/ST 技能引用", "output": "skills/tavern-card-builder/references/character-review-and-correction.md" },
+    { "path": "references/material-provenance.md", "zh": "素材溯源链", "class": "A", "reason": "纯流程方法，仅改一个示例字段", "output": "skills/tavern-card-builder/references/material-provenance.md" },
+    { "path": "references/worldbuilding-design.md", "zh": "整卡世界观设计", "class": "A", "reason": "方法为主，改 mvu_zod、六字段留空、manifest.json 三处", "output": "skills/tavern-card-builder/references/worldbuilding-design.md" },
+    { "path": "references/opening-strategies.md", "zh": "开场策略", "class": "A", "reason": "写法为主；第 1、3、4、5 节的 ST 机制按 _dsh-facts 换成 dsh 说法", "output": "skills/tavern-card-builder/references/opening-strategies.md" },
+    { "path": "assets/templates/character-design.md", "zh": "人物设计工作表模板", "class": "A", "reason": "模板，仅换卡类型与激活策略说法", "output": "skills/tavern-card-builder/assets/templates/character-design.md" }
+  ]
+}

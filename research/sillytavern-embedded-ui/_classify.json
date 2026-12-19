@@ -1,0 +1,62 @@
+{
+  "skill": "sillytavern-embedded-ui",
+  "purpose": "给卡设计和实现卡内界面（消息页面、开场页、状态栏、控制中心、弹窗）的总流程与安全/无障碍规矩",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "zh": "嵌入式界面总纲",
+      "class": "B",
+      "reason": "通用前端规矩可留，但界面载体（iframe/MVU 面板/舞台页）、验收与热编译、沙盒、开源扩展推荐都要换成 dsh 的做法，有取舍",
+      "output": "research/sillytavern-embedded-ui/SKILL.md"
+    },
+    {
+      "path": "references/message-content-ui.md",
+      "zh": "消息内容页",
+      "class": "B",
+      "reason": "方法成立，但输出规则、正则挂载、读消息、iframe 尺寸要换成 dsh 机制",
+      "output": "research/sillytavern-embedded-ui/references/message-content-ui.md"
+    },
+    {
+      "path": "references/mvu-statusbar-design.md",
+      "zh": "MVU 状态栏设计",
+      "class": "B",
+      "reason": "方法成立，但原文基于 Zod/mvu_zod，dsh 是原生 MVU（<mvu-status/>、$meta、mvuVisibility）",
+      "output": "research/sillytavern-embedded-ui/references/mvu-statusbar-design.md"
+    },
+    {
+      "path": "references/sandbox-workflow.md",
+      "zh": "前端沙盒工作流",
+      "class": "C",
+      "reason": "要在本地搭一个模拟 ST 宿主（iframe/blob 层级、Tavern Helper 桥）的沙盒，dsh 没有对应宿主；对做卡用处小",
+      "output": null
+    },
+    {
+      "path": "references/sandbox-recipes.md",
+      "zh": "沙盒场景配方",
+      "class": "C",
+      "reason": "依附前端沙盒，内容是沙盒里的测试场景；沙盒不做则整份不用",
+      "output": null
+    },
+    {
+      "path": "references/adapter-contract.md",
+      "zh": "沙盒适配合同",
+      "class": "C",
+      "reason": "沙盒宿主适配层的接口约定（readState/commitState 等），ST 专属且依附沙盒",
+      "output": null
+    },
+    {
+      "path": "assets/templates/message-content-ui.md",
+      "zh": "消息页工作表",
+      "class": "A",
+      "reason": "纯 Agent 备忘表，与平台无关；只改掉指向 TW 共用文件的链接",
+      "output": "skills/sillytavern-embedded-ui/assets/templates/message-content-ui.md"
+    },
+    {
+      "path": "assets/templates/mvu-statusbar-design.md",
+      "zh": "状态栏工作表",
+      "class": "A",
+      "reason": "纯 Agent 备忘表；只改链接和一处 Zod 措辞",
+      "output": "skills/sillytavern-embedded-ui/assets/templates/mvu-statusbar-design.md"
+    }
+  ]
+}

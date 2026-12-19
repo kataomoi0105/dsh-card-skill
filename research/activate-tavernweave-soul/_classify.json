@@ -1,0 +1,76 @@
+{
+  "skill": "activate-tavernweave-soul",
+  "purpose": "让 AI 在当前任务里切换成阿瞳（温和）、MTTT.sir（严格）、灵魂杀手（粗口审前端）或三席联席的教学口吻，只改语气不改事实和权限。",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "zh": "Soul 总入口",
+      "class": "B",
+      "reason": "人格叠加在 dsh 也成立，但含 TW 引导挡位、plugin-runtime、创作者档案和斜杠口令，要删改；强尼彩蛋留不留要用户定。对做卡用处较小。",
+      "output": "research/activate-tavernweave-soul/SKILL.md"
+    },
+    {
+      "path": "references/atong-mode.md",
+      "zh": "阿瞳模式",
+      "class": "A",
+      "reason": "纯语气与教学步骤，跟平台无关，无需改动。",
+      "output": "skills/activate-tavernweave-soul/references/atong-mode.md"
+    },
+    {
+      "path": "references/mttt-sir-mode.md",
+      "zh": "MTTT.sir 模式",
+      "class": "A",
+      "reason": "纯语气与追问方式，跟平台无关，无需改动。",
+      "output": "skills/activate-tavernweave-soul/references/mttt-sir-mode.md"
+    },
+    {
+      "path": "references/mode-contract.md",
+      "zh": "模式契约",
+      "class": "A",
+      "reason": "状态、不变量、退出规则，跟平台无关，无需改动。",
+      "output": "skills/activate-tavernweave-soul/references/mode-contract.md"
+    },
+    {
+      "path": "references/persona-kernel.md",
+      "zh": "人格内核",
+      "class": "A",
+      "reason": "通用方法与优先级，只有一处 SillyTavern 说法要换成 dsh-tavern。",
+      "output": "skills/activate-tavernweave-soul/references/persona-kernel.md"
+    },
+    {
+      "path": "references/teaching-protocol.md",
+      "zh": "教学协议",
+      "class": "A",
+      "reason": "教学姿态表，跟平台无关；把依赖 TW 引导挡位的首段改成按用户当场说的水平。",
+      "output": "skills/activate-tavernweave-soul/references/teaching-protocol.md"
+    },
+    {
+      "path": "references/frontend-aesthetic-rubric.md",
+      "zh": "前端审美量表",
+      "class": "A",
+      "reason": "通用前端审查量表，只需把 ST iframe 说法换成 dsh 消息 iframe 并补 100vh 注意点、删一段指向 TW 设计库的链接。",
+      "output": "skills/activate-tavernweave-soul/references/frontend-aesthetic-rubric.md"
+    },
+    {
+      "path": "references/ensemble-mode.md",
+      "zh": "三席联席",
+      "class": "B",
+      "reason": "依赖 orchestrate-project-blueprint 的四态账本，在 dsh 里要自带账本或等该 skill 定稿；是否改两席要用户定。",
+      "output": "research/activate-tavernweave-soul/references/ensemble-mode.md"
+    },
+    {
+      "path": "references/soul-killer-mode.md",
+      "zh": "灵魂杀手模式",
+      "class": "B",
+      "reason": "含全量/架构审查口令（依赖 code-quality-workflow，dsh 无对应）和 ST 说法；彩蛋人格取舍要用户定。对做卡用处小。",
+      "output": "research/activate-tavernweave-soul/references/soul-killer-mode.md"
+    },
+    {
+      "path": "references/skill-routing.md",
+      "zh": "路由表",
+      "class": "B",
+      "reason": "整张表是 TW skill 名字，要按 dsh 内置 Skill 重写；大半 ST 专属行要删。",
+      "output": "research/activate-tavernweave-soul/references/skill-routing.md"
+    }
+  ]
+}

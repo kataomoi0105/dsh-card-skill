@@ -1,3 +1,5 @@
+> dsh 版改动：蓝灯/绿灯、D0 位置、`$sillytavern-*` 技能引用换成 dsh 说法（常驻/非常驻、前台模型、内置 `debug-card`、`model-requests` 真实请求）；「plot model」改称前台模型。（原文：upstream/tavern-card-builder/references/character-review-and-correction.md）
+
 # Character review and interpretation guidance
 
 Use this reference for portrayal feedback and optional guidance about a known
@@ -27,10 +29,10 @@ is supplied, report a static assessment or suggest a small trial; do not fabrica
 test result.
 
 Actual output shows behaviour under the observed conditions. Inspect delivery when
-needed: did the intended character material reach the intended plot model, in the
+needed: did the intended character material reach the intended foreground model (the one that writes the story), in the
 expected form and active stage? Missing or duplicated prompt content is not evidence
 that the personality needs more detail. Route exact injection and runtime questions
-to the existing API-reference and runtime-debug skills.
+to the built-in `debug-card` skill, and check the real request files (`model-requests`) for what was actually sent.
 
 Receiving the correct prompt still does not prove good portrayal. Conversely, one
 convincing response does not establish long-term consistency. Retain these limits
@@ -96,17 +98,20 @@ qualifies, and must stop applying when that condition no longer holds.
 
 Apply the adopted [worldbook policy](lorebook-and-prompts.md):
 
-- Guidance about a single core character follows the blue/constant profile policy.
-  In a multi-core-character card, individual character guidance follows the green
-  detail policy; the overview remains blue. A new guidance label cannot bypass this.
-- A necessary, brief instruction that directly guides generated behaviour may use
-  the recommended D0/system placement. This is a starting configuration, not a
-  guarantee of stronger adherence. It does not move all profile facts to D0.
-- Effective keyword scan depth remains 2 and both recursion directions stay disabled.
+- Guidance about a single core character follows the constant (always-sent) profile
+  policy. In a multi-core-character card, individual character guidance follows the
+  non-constant detail policy (the foreground model reads it with `query_lorebook`;
+  keyword hits auto-inject at most 5 entries); the overview stays constant. A new
+  guidance label cannot bypass this.
+- A necessary, brief instruction that directly guides generated behaviour may be a
+  short constant entry (dsh sends constant entries every turn; its channel is
+  `auto` / `prefix` / `tail`). This is a starting configuration, not a guarantee of
+  stronger adherence. It does not move all profile facts into that entry.
+- Keyword scan depth stays at dsh's default 2 and recursion stays at its default (off).
 - Additional stage selection uses the project's explicitly adopted and verified
-  mechanism. Neither blue nor green configuration alone proves correct stage selection
-  or delivery; do not invent a controller to bypass the character-entry policy.
-- Send portrayal guidance to the plot model. Do not duplicate it into variable-update
+  mechanism. Neither constant nor keyword configuration alone proves correct stage
+  selection or delivery; do not invent a controller to bypass the character-entry policy.
+- Send portrayal guidance to the foreground model. Do not duplicate it into variable-update
   prompts unless a particular shared fact is actually required there and recorded.
 
 Avoid retaining the same instruction in both the original profile and a separate

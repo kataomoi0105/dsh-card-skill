@@ -1,0 +1,90 @@
+{
+  "skill": "consult-tavernweave-library",
+  "purpose": "查阅 TavernWeave 资料库的入口 skill（本批：st-guides 里 D、E 开头的 12 份中文 ST 工程指南）",
+  "files": [
+    {
+      "path": "references/st-guides/D1_git挂载与资源加载.md",
+      "zh": "git 挂载与资源加载",
+      "class": "B",
+      "reason": "目的（版本锁定、多源后备、离线内联）在 dsh 成立，但 MVU 原生不走 CDN、舞台页约定不依赖外部资源，Helper 脚本上下文是 ST 的",
+      "output": "research/consult-tavernweave-library/references/st-guides/D1_git挂载与资源加载.md"
+    },
+    {
+      "path": "references/st-guides/D2_大卡性能优化.md",
+      "zh": "大卡性能优化",
+      "class": "B",
+      "reason": "控制体积和每轮开销的思路成立；世界书预算、MVU 限长、压缩机制与 ST 不同，ST 服务端各节无对应物",
+      "output": "research/consult-tavernweave-library/references/st-guides/D2_大卡性能优化.md"
+    },
+    {
+      "path": "references/st-guides/D3_多模型API适配差异.md",
+      "zh": "多模型 API 适配差异",
+      "class": "C",
+      "reason": "整份是 ST Chat Completion 参数矩阵和 Prompt Post-Processing；dsh 自己拼请求，不适用（Vertex 接入见用户笔记 dsh-vertex-setup）。对做卡用处小",
+      "output": null
+    },
+    {
+      "path": "references/st-guides/D4_ST数据目录与部署运维.md",
+      "zh": "ST 数据目录与部署运维",
+      "class": "C",
+      "reason": "ST 的 data 目录、config.yaml、Docker、多用户账户，dsh 没有对应物。对做卡用处小",
+      "output": null
+    },
+    {
+      "path": "references/st-guides/D5_ST扩展开发完整指南.md",
+      "zh": "ST 扩展开发完整指南",
+      "class": "C",
+      "reason": "SillyTavern UI Extension / Server Plugin 开发；dsh 的插件是另一套，见内置 tavern-plugin Skill",
+      "output": null
+    },
+    {
+      "path": "references/st-guides/D6_角色卡安全与XSS防护.md",
+      "zh": "角色卡安全与 XSS 防护",
+      "class": "B",
+      "reason": "写页面时的安全教训（别把模型输出直接塞 innerHTML、导入卡的脚本是数据）成立；DOMPurify、CVE、hostWhitelist 等 ST 专属，dsh 用 iframe 受信任/不受信任两档",
+      "output": "research/consult-tavernweave-library/references/st-guides/D6_角色卡安全与XSS防护.md"
+    },
+    {
+      "path": "references/st-guides/D7_移动端与响应式适配.md",
+      "zh": "移动端与响应式适配",
+      "class": "B",
+      "reason": "卡片层的响应式写法成立；ST 宿主断点和 CSS 变量不适用，iframe 高度换成 dsh-tavern-frame 声明",
+      "output": "research/consult-tavernweave-library/references/st-guides/D7_移动端与响应式适配.md"
+    },
+    {
+      "path": "references/st-guides/E1_ST群聊与多角色机制.md",
+      "zh": "ST 群聊与多角色机制",
+      "class": "C",
+      "reason": "dsh 不支持 ST 式群聊：兼容诊断把 openGroupChat 标为 missing，导入器明确「暂不支持多角色群聊记录」",
+      "output": null
+    },
+    {
+      "path": "references/st-guides/E2_消息操作与分支检查点.md",
+      "zh": "消息操作与分支检查点",
+      "class": "B",
+      "reason": "重生成、回退、变量跟消息走的设计思想成立；dsh 按轮次记账，STscript 和楼层字段不适用，分支树没查到",
+      "output": "research/consult-tavernweave-library/references/st-guides/E2_消息操作与分支检查点.md"
+    },
+    {
+      "path": "references/st-guides/E3_音频媒体与多模态.md",
+      "zh": "音频媒体与多模态",
+      "class": "B",
+      "reason": "配音、BGM、生图在 dsh 由舞台包办（指路内置 stage）；图片输入、语音输入没查到对应功能",
+      "output": "research/consult-tavernweave-library/references/st-guides/E3_音频媒体与多模态.md"
+    },
+    {
+      "path": "references/st-guides/E4_表情立绘与Live2D.md",
+      "zh": "表情立绘与 Live2D",
+      "class": "B",
+      "reason": "立绘差分与服装的思想成立；dsh 用素材包里的人物 + 导演选演出，Live2D/Spine 有、VRM 没查到，ST 文件命名与分类器不适用",
+      "output": "research/consult-tavernweave-library/references/st-guides/E4_表情立绘与Live2D.md"
+    },
+    {
+      "path": "references/st-guides/E5_创意工坊与扩展生态.md",
+      "zh": "创意工坊与扩展生态",
+      "class": "C",
+      "reason": "ST 创意工坊的 bridge、工坊包、安装事务与 Tavern Helper 脚本树契约，是 ST 生态专属；对做卡用处小",
+      "output": null
+    }
+  ]
+}

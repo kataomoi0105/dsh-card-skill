@@ -4,229 +4,229 @@
   "totals": {
     "skills": 24,
     "files": 264,
-    "A 已改好": 0,
+    "A 已改好": 98,
     "A 改写中": 0,
-    "B 等你看": 0,
+    "B 等你看": 82,
     "B 写稿中": 0,
-    "C 先放着": 0,
-    "未分类": 264
+    "C 先放着": 84,
+    "未分类": 0
   },
   "skills": [
     {
       "name": "activate-tavernweave-soul",
-      "purpose": "",
+      "purpose": "让 AI 在当前任务里切换成阿瞳（温和）、MTTT.sir（严格）、灵魂杀手（粗口审前端）或三席联席的教学口吻，只改语气不改事实和权限。",
       "total": 10,
-      "A": 0,
-      "B": 0,
+      "A": 6,
+      "B": 4,
       "C": 0,
-      "?": 10
+      "?": 0
     },
     {
       "name": "build-work-library",
-      "purpose": "",
+      "purpose": "把原作小说、网页和参考图整理成可回查出处的二创资料库，分清原作/同人和剧透阶段。",
       "total": 4,
-      "A": 0,
-      "B": 0,
-      "C": 0,
-      "?": 4
+      "A": 1,
+      "B": 1,
+      "C": 2,
+      "?": 0
     },
     {
       "name": "code-quality-workflow",
-      "purpose": "",
+      "purpose": "写代码时的质量流程：审查、扫描、判断要不要重构、授权后最小改动、验证。",
       "total": 5,
-      "A": 0,
-      "B": 0,
-      "C": 0,
-      "?": 5
+      "A": 1,
+      "B": 1,
+      "C": 3,
+      "?": 0
     },
     {
       "name": "consult-tavernweave-library",
-      "purpose": "",
+      "purpose": "TavernWeave 的资料总入口：教你先判断该去哪个 Skill、写之前先对检查单，再按需查指南、设计与动效资料库；还带大白话沟通规则",
       "total": 126,
-      "A": 0,
-      "B": 0,
-      "C": 0,
-      "?": 126
+      "A": 67,
+      "B": 31,
+      "C": 28,
+      "?": 0
     },
     {
       "name": "orchestrate-project-blueprint",
-      "purpose": "",
+      "purpose": "把模糊想法收束成总设计案、第一版合同、蓝图和续接文件，防止长任务越做越大（另附提示词规格整理方法）",
       "total": 17,
-      "A": 0,
-      "B": 0,
-      "C": 0,
-      "?": 17
+      "A": 4,
+      "B": 2,
+      "C": 11,
+      "?": 0
     },
     {
       "name": "reflect-on-vibe-code-growth",
-      "purpose": "",
+      "purpose": "评估用户编程能力网络并保存成长履历（照镜子）。",
       "total": 2,
       "A": 0,
       "B": 0,
-      "C": 0,
-      "?": 2
+      "C": 2,
+      "?": 0
     },
     {
       "name": "rewrite-natural-prose",
-      "purpose": "",
+      "purpose": "把带 AI 腔的中文（套话、先否后肯、段尾升华、碎短句）改成自然表达，不动事实、数值和技术内容。",
       "total": 7,
-      "A": 0,
-      "B": 0,
-      "C": 0,
-      "?": 7
+      "A": 4,
+      "B": 1,
+      "C": 2,
+      "?": 0
     },
     {
       "name": "rolecard-workshop-ops",
-      "purpose": "",
+      "purpose": "运维一个『角色卡工坊』网站（静态目录、包网关、对象存储、OAuth、审核、反向代理）的诊断与部署",
       "total": 4,
       "A": 0,
       "B": 0,
-      "C": 0,
-      "?": 4
+      "C": 4,
+      "?": 0
     },
     {
       "name": "shadcn-tailwind-ui",
-      "purpose": "",
+      "purpose": "在 React 项目里用 shadcn/ui 和 Tailwind 做可访问的界面",
       "total": 3,
       "A": 0,
       "B": 0,
-      "C": 0,
-      "?": 3
+      "C": 3,
+      "?": 0
     },
     {
       "name": "sillytavern-api-reference",
-      "purpose": "",
+      "purpose": "核对 SillyTavern、Tavern Helper、STScript、MVU 等接口的准确写法和版本，防止凭记忆乱写函数",
       "total": 3,
       "A": 0,
       "B": 0,
-      "C": 0,
-      "?": 3
+      "C": 3,
+      "?": 0
     },
     {
       "name": "sillytavern-card-components",
-      "purpose": "",
+      "purpose": "安全拆解别人的卡为零件，并用登记表和配方管理、组合、验证可复用组件库",
       "total": 3,
       "A": 0,
-      "B": 0,
-      "C": 0,
-      "?": 3
+      "B": 1,
+      "C": 2,
+      "?": 0
     },
     {
       "name": "sillytavern-card-pipeline",
-      "purpose": "",
+      "purpose": "用 tw_card.py 把卡项目打包成 JSON/PNG，分阶段检查并做发布验收。",
       "total": 10,
-      "A": 0,
-      "B": 0,
-      "C": 0,
-      "?": 10
+      "A": 1,
+      "B": 2,
+      "C": 7,
+      "?": 0
     },
     {
       "name": "sillytavern-component-update",
-      "purpose": "",
+      "purpose": "只改卡里一个零件（正则、脚本、世界书）时的最小改动与交付边界。",
       "total": 3,
       "A": 0,
-      "B": 0,
-      "C": 0,
-      "?": 3
+      "B": 2,
+      "C": 1,
+      "?": 0
     },
     {
       "name": "sillytavern-database-rolecards",
-      "purpose": "",
+      "purpose": "把卡当小数据库来设计：多张表、稳定主键、迁移，以及读数据的界面怎么同步。",
       "total": 4,
       "A": 0,
-      "B": 0,
+      "B": 4,
       "C": 0,
-      "?": 4
+      "?": 0
     },
     {
       "name": "sillytavern-embedded-ui",
-      "purpose": "",
+      "purpose": "给卡设计和实现卡内界面（消息页面、开场页、状态栏、控制中心、弹窗）的总流程与安全/无障碍规矩",
       "total": 8,
-      "A": 0,
-      "B": 0,
-      "C": 0,
-      "?": 8
+      "A": 2,
+      "B": 3,
+      "C": 3,
+      "?": 0
     },
     {
       "name": "sillytavern-extension-dev",
-      "purpose": "",
+      "purpose": "开发、检查 SillyTavern 浏览器端 UI 扩展（manifest、入口模块、生命周期、能力探测）",
       "total": 3,
       "A": 0,
       "B": 0,
-      "C": 0,
-      "?": 3
+      "C": 3,
+      "?": 0
     },
     {
       "name": "sillytavern-media-live2d-runtime",
-      "purpose": "",
+      "purpose": "规划卡里的音频、图片、视频、Live2D 素材：来源、预加载、后备、清理。",
       "total": 3,
       "A": 0,
-      "B": 0,
+      "B": 3,
       "C": 0,
-      "?": 3
+      "?": 0
     },
     {
       "name": "sillytavern-render-regex-pipeline",
-      "purpose": "",
+      "purpose": "给正则规则写可重复的测试，说明每条规则在哪个阶段命中或被跳过",
       "total": 3,
       "A": 0,
-      "B": 0,
-      "C": 0,
-      "?": 3
+      "B": 2,
+      "C": 1,
+      "?": 0
     },
     {
       "name": "sillytavern-rolecard-performance",
-      "purpose": "",
+      "purpose": "量化大卡为什么重，设预算，在不乱删内容的前提下找最小优化方案",
       "total": 4,
       "A": 0,
-      "B": 0,
-      "C": 0,
-      "?": 4
+      "B": 2,
+      "C": 2,
+      "?": 0
     },
     {
       "name": "sillytavern-rolecard-security",
-      "purpose": "",
+      "purpose": "在导入或发布前只读审查人物卡里的危险写法（执行代码、远程脚本、乱发消息、密钥、卡死正则）",
       "total": 3,
-      "A": 0,
-      "B": 0,
+      "A": 1,
+      "B": 2,
       "C": 0,
-      "?": 3
+      "?": 0
     },
     {
       "name": "sillytavern-runtime-debug",
-      "purpose": "",
+      "purpose": "在真实 SillyTavern 里复现、取证、分层定位卡的问题并用证据收尾",
       "total": 3,
       "A": 0,
-      "B": 0,
-      "C": 0,
-      "?": 3
+      "B": 2,
+      "C": 1,
+      "?": 0
     },
     {
       "name": "tavern-card-builder",
-      "purpose": "",
+      "purpose": "带你一步步做一张完整的角色扮演卡（设计人物、世界、开场、变量、校验）的总流程 skill",
       "total": 24,
-      "A": 0,
-      "B": 0,
-      "C": 0,
-      "?": 24
+      "A": 7,
+      "B": 14,
+      "C": 3,
+      "?": 0
     },
     {
       "name": "tw-25d-map-builder",
-      "purpose": "",
+      "purpose": "用图像模型做可探索的 2.5D 地图、楼层平面图、昼夜变化，并配迷雾/视野/坐标等探索规则",
       "total": 5,
-      "A": 0,
-      "B": 0,
-      "C": 0,
-      "?": 5
+      "A": 1,
+      "B": 1,
+      "C": 3,
+      "?": 0
     },
     {
       "name": "worldbook-design-and-writing",
-      "purpose": "",
+      "purpose": "单独设计、拆分、审查和写世界书：先想清模型在场景里要做什么判断，再选最简单的加载方式，并给出条目正文的写法规则。",
       "total": 7,
-      "A": 0,
-      "B": 0,
+      "A": 3,
+      "B": 4,
       "C": 0,
-      "?": 7
+      "?": 0
     }
   ]
 }

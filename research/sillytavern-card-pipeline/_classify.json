@@ -1,0 +1,76 @@
+{
+  "skill": "sillytavern-card-pipeline",
+  "purpose": "用 tw_card.py 把卡项目打包成 JSON/PNG，分阶段检查并做发布验收。",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "zh": "总流程入口",
+      "class": "C",
+      "reason": "核心是 tw_card.py 的项目目录、打包、PNG 嵌入，dsh 没有这条流程；其中的验证思想已拆进 release-gate 稿",
+      "output": null
+    },
+    {
+      "path": "references/acceptance-ledger.md",
+      "zh": "验收证据账本",
+      "class": "A",
+      "reason": "纯方法，讲证据要和被验收的东西对得上；只需把 real-sillytavern 换成 real-dsh-tavern",
+      "output": "skills/sillytavern-card-pipeline/references/acceptance-ledger.md"
+    },
+    {
+      "path": "references/configuration-contracts.md",
+      "zh": "配置合同",
+      "class": "B",
+      "reason": "Profile/Manifest/Plan 项目文件体系 dsh 没有，但卡类型、依赖、开场与世界书必须实质存在等思想值得取舍",
+      "output": "research/sillytavern-card-pipeline/references/configuration-contracts.md"
+    },
+    {
+      "path": "references/release-gate.md",
+      "zh": "改动验证与发布关卡",
+      "class": "B",
+      "reason": "按改动面选检查、候选/验收分开的骨架适用，PNG 与打包步骤要换成 tavern_validate_card 与 .dshcard 导出",
+      "output": "research/sillytavern-card-pipeline/references/release-gate.md"
+    },
+    {
+      "path": "references/starter-project.md",
+      "zh": "tw_card.py 命令手册",
+      "class": "C",
+      "reason": "纯 tw_card.py 命令和项目布局，dsh 不适用",
+      "output": null
+    },
+    {
+      "path": "references/tool-adapter-contract.md",
+      "zh": "项目工具适配合同",
+      "class": "C",
+      "reason": "讲如何发现并记录目标仓库的构建命令（watch、pack 等），dsh 没有这类仓库工具链；对做卡用处小",
+      "output": null
+    },
+    {
+      "path": "assets/kits/mvu-worldbook/00-init-var.md",
+      "zh": "MVU 套件·初值条目",
+      "class": "C",
+      "reason": "ST 专用的 MVU 套件（tw_card.py 的 kits 素材），dsh 用原生 MVU 工具写入，不需要",
+      "output": null
+    },
+    {
+      "path": "assets/kits/mvu-worldbook/01-variable-list.md",
+      "zh": "MVU 套件·变量列表条目",
+      "class": "C",
+      "reason": "ST 专用的 MVU 套件（tw_card.py 的 kits 素材），dsh 用原生 MVU 工具写入，不需要（用的是 ST 宏 format_message_variable）",
+      "output": null
+    },
+    {
+      "path": "assets/kits/mvu-worldbook/02-update-rules.md",
+      "zh": "MVU 套件·更新规则条目",
+      "class": "C",
+      "reason": "ST 专用的 MVU 套件（tw_card.py 的 kits 素材），dsh 用原生 MVU 工具写入，不需要",
+      "output": null
+    },
+    {
+      "path": "assets/kits/mvu-worldbook/03-update-format.md",
+      "zh": "MVU 套件·更新输出格式条目",
+      "class": "C",
+      "reason": "ST 专用的 MVU 套件（tw_card.py 的 kits 素材），dsh 用原生 MVU 工具写入，不需要（UpdateVariable/JSONPatch 协议，dsh 为 mvu_submit_update）",
+      "output": null
+    }
+  ]
+}

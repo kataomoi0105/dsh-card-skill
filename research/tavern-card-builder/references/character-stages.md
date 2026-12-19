@@ -1,5 +1,18 @@
 # character-stages 研究稿（人物阶段）
 
+> B 类 · 原文：upstream/tavern-card-builder/references/character-stages.md（252 行，英文）
+
+## 一页看懂
+- **这是做什么的**：同一个人物，关系走到不同阶段要演得不一样，又不能变成另一个人。
+- **它怎么做到的**：三层写法：基底（身份、价值观、说话习惯）、差异（这阶段多了什么）、纠偏（演歪时补一句），再配一张互斥且全覆盖的条件表；ST 里靠 MVU 变量加蓝灯条目选出当前阶段。
+- **在 dsh 里差在哪**：三层写法和条件表跟平台无关，直接成立。差在「怎么把当前阶段送到模型」：dsh 前台默认看不到变量值，没有蓝灯绿灯；开关条目的接口 `registerWorldbookGate` 只给插件用。
+- **建议怎么改**：保留三层写法和条件表；送达方式改成「常驻条目 + EJS（`getvar` 读变量）」，只渲染当前阶段；程序型卡指向内置 `card-to-program-driven`。
+- **要你决定的**：
+  1. 阶段只管「怎么演」，不管「能不能玩到某内容」（符合你偏现实沙盒、不锁内容的偏好）。林微那套「好感封顶 + 剧情任务 + 时间门槛」升阶法要不要写进去，还是只写成可选参考？
+  2. 只教「常驻 + EJS」这一种送法，程序开关只提一句指向内置 Skill，可以吗？
+
+---
+
 > 状态：草稿，等用户 review
 > 原文：TavernWeave `skills/tavern-card-builder/references/character-stages.md`（commit e39a6f7，252 行，英文）
 > 参考：flizzywine/dshcard-linwei（林微 v2.0）的「关系阶段与剧情任务」和「由程序动态开关世界书条目」两节

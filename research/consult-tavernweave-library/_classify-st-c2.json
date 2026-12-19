@@ -1,0 +1,13 @@
+{
+  "skill": "consult-tavernweave-library",
+  "purpose": "ST 前端工程指南（第二批 C7–C13）：数据库状态栏、酒馆界面美化、开局页、悬浮入口、抽屉与浮窗状态栏。",
+  "files": [
+    { "path": "references/st-guides/C7_数据库二创前端.md", "zh": "数据库二创前端", "class": "C", "reason": "整篇围绕 ST 扩展 SP·数据库的 AutoCardUpdaterAPI 和表格；dsh 没有这个扩展（grep 内置 Skill 与插件无命中），状态用原生 MVU", "output": null },
+    { "path": "references/st-guides/C8_数据库兼容同层前端-待验证.md", "zh": "数据库兼容同层前端（待验证）", "class": "C", "reason": "原文自称待验证、禁止生产引用，且依赖 SP·数据库与 ST 同层前端，dsh 都没有", "output": null },
+    { "path": "references/st-guides/C9_酒馆界面美化.md", "zh": "酒馆界面美化", "class": "B", "reason": "目的成立，但 dsh 用 dsh-dream-skin 的 .css 皮肤和 --dsw-alias-*/--dsh-tavern-* 变量，选择器与主题机制全换", "output": "research/consult-tavernweave-library/references/st-guides/C9_酒馆界面美化.md" },
+    { "path": "references/st-guides/C10_开局页与自定义开局.md", "zh": "开局页与自定义开局", "class": "B", "reason": "dsh 有舞台开局页（opening:true、startGame）和 /send|/trigger 规则，远程加载与输入框事务整体要换", "output": "research/consult-tavernweave-library/references/st-guides/C10_开局页与自定义开局.md" },
+    { "path": "references/st-guides/C11_悬浮球与功能入口.md", "zh": "悬浮球与功能入口", "class": "B", "reason": "dsh 入口是舞台页顶栏图标/菜单/快捷键与插件面板，没有宿主级悬浮球；通用交互知识可留，需用户决定是否真做", "output": "research/consult-tavernweave-library/references/st-guides/C11_悬浮球与功能入口.md" },
+    { "path": "references/st-guides/C12_抽屉式状态栏-移动端方案.md", "zh": "抽屉式状态栏（移动端）", "class": "B", "reason": "目的（手机上好用的状态栏）成立，但 dsh 用 MVU 面板/舞台状态页，没有宿主抽屉；手机视口知识可留", "output": "research/consult-tavernweave-library/references/st-guides/C12_抽屉式状态栏-移动端方案.md" },
+    { "path": "references/st-guides/C13_浮窗式状态栏.md", "zh": "浮窗式状态栏", "class": "B", "reason": "dsh 没有给卡开放可拖动宿主浮窗（舞台窗口固定居中），要浮窗得写插件；拖动夹取等前端知识可留", "output": "research/consult-tavernweave-library/references/st-guides/C13_浮窗式状态栏.md" }
+  ]
+}

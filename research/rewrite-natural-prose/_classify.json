@@ -1,0 +1,13 @@
+{
+  "skill": "rewrite-natural-prose",
+  "purpose": "把带 AI 腔的中文（套话、先否后肯、段尾升华、碎短句）改成自然表达，不动事实、数值和技术内容。",
+  "files": [
+    { "path": "SKILL.md", "zh": "文本精修入口", "class": "B", "reason": "三档改写幅度通用，但持续/持久模式依赖 AGENTS.md 写入脚本和 consult-tavernweave-library，dsh 用户 Skill 只能打包 Markdown，持久模式要用户决定是否改放预设", "output": "research/rewrite-natural-prose/SKILL.md" },
+    { "path": "assets/rewrite-policy.md", "zh": "持久规则模板", "class": "C", "reason": "是给脚本写进 AGENTS.md/CLAUDE.md 的受管区块模板，dsh 没有这个写入机制；内容若要长期生效只能放进预设，留到最后处理", "output": null },
+    { "path": "references/editing-guide.md", "zh": "编辑范围", "class": "A", "reason": "按文体怎么改的方法，平台无关；指向 tavern-card-builder 的链接保留", "output": "skills/rewrite-natural-prose/references/editing-guide.md" },
+    { "path": "references/model-checklists.md", "zh": "分模型去八股清单（GPT / Gemini）", "class": "A", "reason": "纯写作清单，无需改动；dsh 前台默认是 DeepSeek，没有专项清单，但内容通用", "output": "skills/rewrite-natural-prose/references/model-checklists.md" },
+    { "path": "references/natural-chinese-review.md", "zh": "去八股与自然表达（通用层）", "class": "A", "reason": "纯中文写作规则，无需改动，与内置 polish-card 审稿标准有重叠但可共存", "output": "skills/rewrite-natural-prose/references/natural-chinese-review.md" },
+    { "path": "references/paragraph-examples.md", "zh": "六组段落改写示例", "class": "A", "reason": "纯示例，无需改动", "output": "skills/rewrite-natural-prose/references/paragraph-examples.md" },
+    { "path": "references/persistent-modes.md", "zh": "持久化模式说明", "class": "C", "reason": "讲怎样在 Codex / Claude Code / Antigravity 的指令文件里写入受管规则，全是宿主专属运维，dsh 用不上", "output": null }
+  ]
+}

@@ -1,5 +1,18 @@
 # variable-systems 研究稿（变量系统）
 
+> B 类 · 原文：upstream/tavern-card-builder/references/variable-systems.md（122 行，英文）
+
+## 一页看懂
+- **这是做什么的**：卡要记「会变的东西」（好感度、地点、时间）时，变量怎么设计、谁来改、怎么不改乱。
+- **它怎么做到的**：先定顶层大块再拆字段；用四条目套件（初值、变量列表、更新规则、输出格式）加 Zod 校验和 `mvu-runtime` 加载脚本；更新规则写成「什么时候改、什么时候不改」。
+- **在 dsh 里差在哪**：dsh 的 MVU 是原生的：开场末尾写 `<initvar>`，更新规则放 `[mvu_update]` 条目，取值范围用 `$meta.limits`；没有 Zod、没有套件、没有 CDN、没有 `[mvu_plot]`；数组不能限长度；前台默认看不到变量当前值。
+- **建议怎么改**：保留设计方法（先大块后细字段、字段合同、更新规则写法、谁写谁读），机制全部换成 dsh 说法，细节指向内置 `card-to-mvu`。
+- **要你决定的**：
+  1. 规则类的卡（骰子、检定）要不要在 Skill 里推荐 `dsh.rules`？安装版缺这份格式说明，只能指向代码。
+  2. 事件、约定这类数组的封顶只能靠后台模型守（没有程序兜底），接受这个说法吗？
+
+---
+
 > 状态：草稿，等用户 review（Sonnet 起草，Claude 核对并补了验证第 3、5 条）
 > 原文：TavernWeave `skills/tavern-card-builder/references/variable-systems.md`（122 行，英文）
 > 参考：flizzywine/dshcard-linwei（林微 v2.0）的 `README.md`、`MVU-PROTOTYPE.md`、`mvu-plugin/controller.mjs`

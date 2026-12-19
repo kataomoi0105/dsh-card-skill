@@ -1,0 +1,41 @@
+{
+  "skill": "tw-25d-map-builder",
+  "purpose": "用图像模型做可探索的 2.5D 地图、楼层平面图、昼夜变化，并配迷雾/视野/坐标等探索规则",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "zh": "2.5D 地图总纲",
+      "class": "B",
+      "reason": "要不要做地图线、放舞台页还是正文、探索数据存哪都要用户拍板；脚本和 .mjs 模块带不进 dsh Skill。对做卡用处中等偏小",
+      "output": "research/tw-25d-map-builder/SKILL.md"
+    },
+    {
+      "path": "references/prompts.md",
+      "zh": "出图提示词配方",
+      "class": "A",
+      "reason": "纯画图提示词和风格描述，与平台无关，无需改动",
+      "output": "skills/tw-25d-map-builder/references/prompts.md"
+    },
+    {
+      "path": "references/lighting-and-layers.md",
+      "zh": "24 小时光照与建筑分层",
+      "class": "C",
+      "reason": "核心步骤依赖 TW 的 python 脚本和 .mjs 模块，dsh 用户 Skill 只能装 Markdown；等 SKILL.md 的决定后再拆出方法部分",
+      "output": null
+    },
+    {
+      "path": "references/production.md",
+      "zh": "制作与工具",
+      "class": "C",
+      "reason": "一半是美术检查表（可复用），一半是脚本命令和 .mjs 构建；随 lighting-and-layers 一起放",
+      "output": null
+    },
+    {
+      "path": "references/exploration.md",
+      "zh": "探索、视野与坐标",
+      "class": "C",
+      "reason": "规则（迷雾/视野/发现/轨迹）有参考价值，但全文围绕 tw_map_exploration.mjs 的 API 与存档 v1，需要先决定存 MVU 还是页面存储",
+      "output": null
+    }
+  ]
+}

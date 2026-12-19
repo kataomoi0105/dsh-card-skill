@@ -115,6 +115,11 @@ main{padding-block:24px 120px}
 .doc .tldr{background:light-dark(#fff3f7,#2a1030);border:2px solid var(--hot);border-radius:12px;padding:4px 18px 10px;margin:14px 0 20px}
 .doc .tldr h2{border-top:0;color:var(--hot);margin-top:12px}
 .doc mark{background:var(--mark);color:inherit;border-radius:3px;cursor:pointer}
+.lnk{border:0;background:none;color:var(--hot);font:inherit;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.decide{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;width:100%;text-align:left;background:var(--band);color:#fff;border:0;border-radius:14px;padding:18px 22px;margin-bottom:26px;cursor:pointer}
+.decide b{font:700 20px/1.2 "Red Hat Display",sans-serif}
+.decide span{color:#b9c4e3;font-size:14.5px}
+.decide em{font-style:normal;background:var(--hot);border-radius:8px;padding:8px 14px;font-weight:600}
 .navq{display:flex;gap:10px;justify-content:space-between;margin-top:22px;max-width:900px;flex-wrap:wrap}
 
 /* 划词批注 */
@@ -182,13 +187,18 @@ const comments = id => load('c:' + id, []);
 const noteOf = id => load('n:' + id, '');
 const done = () => new Set(load('done', []));
 const fname = p => p.split('/').pop();
-const queue = () => DATA.files.filter(f => f.status === 'b-review');
+// 要你看的顺序：对做卡越核心越靠前
+const PRI = ['tavern-card-builder','worldbook-design-and-writing','consult-tavernweave-library','sillytavern-embedded-ui','sillytavern-database-rolecards','sillytavern-media-live2d-runtime','sillytavern-card-pipeline','sillytavern-component-update','sillytavern-render-regex-pipeline','sillytavern-rolecard-security','sillytavern-rolecard-performance','sillytavern-runtime-debug','sillytavern-card-components','rewrite-natural-prose','build-work-library','tw-25d-map-builder','orchestrate-project-blueprint','activate-tavernweave-soul','code-quality-workflow'];
+const rank = s => { const i = PRI.indexOf(s); return i < 0 ? 99 : i; };
+const queue = () => DATA.files.filter(f => f.status === 'b-review').map((f, i) => [f, i]).sort((a, b) => rank(a[0].skill) - rank(b[0].skill) || a[1] - b[1]).map(x => x[0]);
 
 /* ---------- Markdown ---------- */
 function inline(s){
   const codes=[];
   s=s.replace(/`([^`]+)`/g,(_,c)=>{codes.push(c);return '\u0000'+(codes.length-1)+'\u0000'});
-  s=esc(s).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\[([^\]]+)\]\(([^)]+)\)/g,'<span title="$2">$1</span>');
+  s=esc(s).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
+    .replace(/\[([^\]]+)\]\((f\/[^)]+)\)/g,'<button class="lnk" data-go="$2">$1</button>')
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g,'<span title="$2">$1</span>');
   return s.replace(/\u0000(\d+)\u0000/g,(_,i)=>'<code>'+esc(codes[i])+'</code>');
 }
 function md(src){
@@ -253,8 +263,11 @@ function reviewList(){
   const d = done();
   const q = queue();
   const doing = DATA.files.filter(f => f.status === 'b-doing' || f.status === 'pending');
-  const groups = DATA.skills.map(s => [s, q.filter(f => f.skill === s.name)]).filter(([,l]) => l.length);
-  let h = `<div class="h">要你看的 B 类<small>按 skill 分组，看完一份可以点「标记看完」，也可以在阅读页用「下一份」连着看</small></div>`;
+  const groups = [...DATA.skills].sort((a, b) => rank(a.name) - rank(b.name)).map(s => [s, q.filter(f => f.skill === s.name)]).filter(([,l]) => l.length);
+  const nd = (DATA.decisions.match(/^\d+\. /gm) || []).length;
+  const dc = comments('_decisions').length + (noteOf('_decisions') ? 1 : 0);
+  let h = DATA.decisions ? `<button class="decide" data-go="d"><div><b>先拍板：${nd} 条会影响很多份的决定</b><br><span>每条都有建议，没意见就整张照建议走${dc ? ` · 你已批注 ${dc} 条` : ''}</span></div><em>打开 →</em></button>` : '';
+  h += `<div class="h">要你看的 B 类<small>按 skill 分组，看完一份可以点「标记看完」，也可以在阅读页用「下一份」连着看</small></div>`;
   if(!q.length) h += '<div class="empty">还没有写好的 B 类稿。子 agent 写完会出现在这里。</div>';
   for(const [s, l] of groups){
     const left = l.filter(f => !d.has(f.id)).length;
@@ -336,6 +349,13 @@ function paintMarks(){
   }
 }
 
+function decisionsPage(){
+  cur = '_decisions'; view = 'mine';
+  $('#view').innerHTML = `<div class="crumb"><button data-go="">← 首页</button>/<span>先拍板</span></div>
+    <div class="single" style="margin-top:12px"><div class="doc" data-src="mine">${md(DATA.decisions)}</div></div>`;
+  paintMarks();
+}
+
 /* ---------- 路由 ---------- */
 const mode = () => load('mode', 'review');
 function home(){
@@ -345,9 +365,10 @@ function home(){
 function route(){
   const h = decodeURIComponent(location.hash.slice(1));
   const reading = h.startsWith('f/') && !!byId(h.slice(2));
-  document.body.classList.toggle('reading', reading || h.startsWith('s/'));
+  document.body.classList.toggle('reading', reading || h.startsWith('s/') || h === 'd');
   hideSel();
   if(reading) reader(h.slice(2));
+  else if(h === 'd') decisionsPage();
   else { cur = null; if(h.startsWith('s/')) skillPage(h.slice(2)); else home(); panel(false); }
   top(); fabCount();
   scrollTo(0, 0);
@@ -394,7 +415,7 @@ document.addEventListener('keydown', e => {
 
 /* ---------- 批注面板、回到顶部 ---------- */
 function fabCount(){
-  const total = cur ? comments(cur).length + (noteOf(cur) ? 1 : 0) : DATA.files.reduce((s, f) => s + comments(f.id).length + (noteOf(f.id) ? 1 : 0), 0);
+  const total = cur ? comments(cur).length + (noteOf(cur) ? 1 : 0) : ['_decisions', ...DATA.files.map(f => f.id)].reduce((s, id) => s + comments(id).length + (noteOf(id) ? 1 : 0), 0);
   $('#notesBtn').textContent = (cur ? '这份的批注 ' : '全部批注 ') + total;
 }
 function panel(open){
@@ -433,7 +454,7 @@ document.addEventListener('click', e => {
   else if(t.id === 'doneBtn'){ const d = done(); d.has(cur) ? d.delete(cur) : d.add(cur); save('done', [...d]); reader(cur, view); top(); }
   else if(t.id === 'copyAll'){
     const parts = [];
-    for(const f of DATA.files){
+    for(const f of [{ id: '_decisions', zh: '先拍板清单' }, ...DATA.files]){
       const l = comments(f.id), n = noteOf(f.id);
       if(!l.length && !n) continue;
       let s = `## ${f.id}${f.zh ? '（' + f.zh + '）' : ''}`;

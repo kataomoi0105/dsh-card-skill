@@ -1,0 +1,27 @@
+{
+  "skill": "sillytavern-card-components",
+  "purpose": "安全拆解别人的卡为零件，并用登记表和配方管理、组合、验证可复用组件库",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "zh": "卡片拆解与组件库总纲",
+      "class": "B",
+      "reason": "拆卡与往返验证方法适用，但登记库/配方/构建脚本这半套 dsh 没有工具；是否要做、是否对应现有拆卡目录约定要用户定",
+      "output": "research/sillytavern-card-components/SKILL.md"
+    },
+    {
+      "path": "references/component-model.md",
+      "zh": "登记表、配方与依赖模型",
+      "class": "C",
+      "reason": "机器可读登记表 + 配方 + 构建需要脚本和源码仓库，dsh 用户 Skill 只能装 Markdown；等有复用多张卡零件的需求再做",
+      "output": null
+    },
+    {
+      "path": "references/safe-disassembly.md",
+      "zh": "JSON/PNG 安全拆卡",
+      "class": "C",
+      "reason": "核心是外部提取器、沙盒、PNG chunk 解码和哈希，依赖脚本；dsh 应用已能导入 PNG，读卡用 tavern_read_card，对应到用户的 拆卡\\ 目录约定后再斟酌",
+      "output": null
+    }
+  ]
+}

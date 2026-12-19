@@ -1,3 +1,5 @@
+> dsh 版改动：`mvu_zod` 改为原生 `mvu`；「六个经典字段留空」改为按卡已有布局；`manifest.json` 成对校验改为 `tavern_lorebook` 保存校验 + `tavern_validate_card`。（原文：upstream/tavern-card-builder/references/worldbuilding-design.md）
+
 # Whole-Card Worldbuilding Design
 
 ## Contents
@@ -13,9 +15,9 @@
 
 ## 1. Scope and creative authority
 
-Use this guide when designing a card's playable world and aligning it with cast, greetings, and state across `text`, `mvu_zod`, and `hybrid` cards. Standalone entry splitting, loading selection, and prose refinement belong to [worldbook-design-and-writing](../../worldbook-design-and-writing/SKILL.md) ([standalone author rules](#51-standalone-author-rules) remains reachable below).
+Use this guide when designing a card's playable world and aligning it with cast, greetings, and state across `text`, `mvu` (dsh native MVU), and `hybrid` cards. Standalone entry splitting, loading selection, and prose refinement belong to [worldbook-design-and-writing](../../worldbook-design-and-writing/SKILL.md) ([standalone author rules](#51-standalone-author-rules) remains reachable below).
 
-New projects store setting and cast prose in the bound worldbook while leaving the six classic prompt fields empty; inherited cards retain active classic fields until changes are authorized. Track confirmed facts, proposals, open questions, and rejected ideas in [creative-authority.md](creative-authority.md) (optionally viewing them via [worldbook-design.md](../assets/templates/worldbook-design.md)), without leaking sample names or genre clichés into the author's world.
+New projects put setting and cast prose in the card's worldbook (dsh does not require the classic fields such as `description` / `personality` / `scenario` to stay empty, so follow the layout the card already uses); inherited cards retain active classic fields until changes are authorized. Track confirmed facts, proposals, open questions, and rejected ideas in [creative-authority.md](creative-authority.md) (optionally viewing them via [worldbook-design.md](../assets/templates/worldbook-design.md)), without leaking sample names or genre clichés into the author's world.
 
 ## 2. Choosing playable scale (小型 / 中型 / 大型)
 
@@ -66,4 +68,4 @@ For example, suppose an old campus annex locks its second-floor walkway after ev
 
 ## 8. Readiness check
 
-Confirm that playable venues have sufficient detail, greetings match initial state, and entry files pair cleanly with `manifest.json` per [paired configuration](../../worldbook-design-and-writing/references/planning-and-loading.md#7-pair-validate-and-deliver-the-changed-scope) before whole-card [validation.md](validation.md).
+Confirm that playable venues have sufficient detail, greetings match initial state, and each entry's body and settings (constant, keywords, channel) agree per [paired configuration](../../worldbook-design-and-writing/references/planning-and-loading.md#7-pair-validate-and-deliver-the-changed-scope). `tavern_lorebook` (`action: "update"`) validates on save; run `tavern_validate_card` (static format check only) before whole-card [validation.md](validation.md).

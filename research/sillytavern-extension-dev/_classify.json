@@ -1,0 +1,27 @@
+{
+  "skill": "sillytavern-extension-dev",
+  "purpose": "开发、检查 SillyTavern 浏览器端 UI 扩展（manifest、入口模块、生命周期、能力探测）",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "zh": "ST 扩展开发总流程",
+      "class": "C",
+      "reason": "ST 扩展开发专属，依赖三个 node 脚本；dsh 的插件开发见内置 tavern-plugin Skill。对做卡用处小",
+      "output": null
+    },
+    {
+      "path": "references/capability-preflight.md",
+      "zh": "能力预检合同",
+      "class": "C",
+      "reason": "ST 与 Tavern Helper 版本快照检查，只对 ST 扩展成立",
+      "output": null
+    },
+    {
+      "path": "references/extension-contract.md",
+      "zh": "扩展 manifest 与生命周期合同",
+      "class": "C",
+      "reason": "ST 扩展 manifest.json 字段与钩子；dsh 插件格式不同（见 plugin-api.md）",
+      "output": null
+    }
+  ]
+}

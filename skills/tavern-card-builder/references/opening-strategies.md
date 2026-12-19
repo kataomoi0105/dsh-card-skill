@@ -1,3 +1,5 @@
+> dsh 版改动：第 1 节 `[InitVar]` 改为开场末尾的 `<initvar>`；第 3、4 节按 dsh 重写（开场存成第 0 楼、开场页 slash 只接受 `/send … | /trigger`、舞台页面）；第 5 节实机验证换成 dsh 的做法；去掉 `$sillytavern-*` 引用。（原文：upstream/tavern-card-builder/references/opening-strategies.md）
+
 # Opening Strategies
 
 ## Contents
@@ -10,7 +12,7 @@
 
 ## 1. Fixed prose greetings: situational introduction and length baseline
 
-Every playable card requires both a usable greeting and a substantive worldbook. In SillyTavern, Floor 0 (`first_mes`) simultaneously provides **situational introduction, scene immersion, and the length/prose-density baseline** that the model mirrors on subsequent turns.
+Every playable card requires both a usable greeting and a substantive worldbook. In dsh-tavern, Floor 0 (`first_mes`; the opening picked when a session starts is saved as floor 0 immediately, and openings are not keyword-scanned against the worldbook) simultaneously provides **situational introduction, scene immersion, and the length/prose-density baseline** that the model mirrors on subsequent turns.
 
 Except in specialized minimalist formats, **a greeting should not be a terse one-liner**: use **2–4 coherent paragraphs** to establish time and place, unfold an ongoing scene with present characters in motion, and hand a natural participation opening to `{{user}}`. Keep `first_mes` and `alternate_greetings` consistent with shared lore and awareness boundaries; see [player-profile-and-agency.md](player-profile-and-agency.md) for `{{user}}` portrayal rules (adding explicit restrictions against writing or acting for `{{user}}` only when requested by the user).
 
@@ -31,7 +33,7 @@ When weaving starting conditions into an opening scene:
 ### Initial state by card type
 
 - **`text` cards**: include full greeting prose and agreed text cues only, with no MVU initialization blocks or helper scripts.
-- **`mvu` cards**: store shared initial data once in the disabled `[InitVar]` worldbook entry. For a greeting that actually uses MVU state and differs across `alternate_greetings` (such as Holy Spirit Village Awakening vs Shrek Enrollment), attach the runtime's supported per-greeting initialization or branch patch, retain active initialization markers during export, and verify the stored state for every alternate greeting.
+- **`mvu` cards**: dsh native MVU takes initial data from an `<initvar>` JSON block at the end of the opening (root `"$meta":{"strictSet":true}`), with an optional `[initvar]` worldbook entry as a fallback. For a greeting that actually uses MVU state and differs across `alternate_greetings` (such as Holy Spirit Village Awakening vs Shrek Enrollment), give each such greeting its own `<initvar>`, keep the block intact during export, and verify the stored state for every alternate greeting. Empty arrays need `["$__META_EXTENSIBLE__$"]` and extensible objects need `"$meta":{"extensible":true}`, or the background model cannot add items.
 - **`hybrid` cards**: document which state owner initializes each field per greeting branch.
 
 ## 2. Full situational greeting example and common pitfalls
@@ -56,17 +58,17 @@ When weaving starting conditions into an opening scene:
 
 ## 3. Dynamic opening setup
 
-Use a setup flow only when players customize background details, martial-soul choices, or starting loadouts before play: keep draft selections in local UI state (zero persistent writes during preview) → assemble a confirmed first user message on submit → send through SillyTavern's normal message and MVU update pipeline. Do not call a low-level state replacement function to simulate initialization.
+Use a setup flow only when players customize background details, martial-soul choices, or starting loadouts before play: keep draft selections in the opening page's local state (zero persistent writes during preview) → assemble a confirmed first user message on submit → send it with the only slash form dsh accepts on an opening page, `/send <message> | /trigger`, so it goes through the normal message and MVU update pipeline. The chosen opening is already floor 0 when play starts, so the setup page is part of that floor, not a step before the session. Do not call a low-level variable-writing function to simulate initialization.
 
 <a id="3-custom-opening-pages"></a>
 
 ## 4. Custom opening pages
 
-Fixed multi-scene cards work cleanly with native `first_mes` and `alternate_greetings` swipes and need no custom HTML opening page. When an opening UI is used, keep the actual carrier in `first_mes` or the applicable `alternate_greetings` branch; a marker whose page never loads does not establish a usable greeting, and the player must be able to proceed via normal chat input or its declared controls.
+Fixed multi-scene cards work cleanly with native `first_mes` and `alternate_greetings` swipes and need no custom HTML opening page. When an opening UI is used, keep the actual carrier in `first_mes` or the applicable `alternate_greetings` branch; a marker whose page never loads does not establish a usable greeting, and the player must be able to proceed via normal chat input or its declared controls. Pages in messages run in an iframe: add `<meta name="dsh-tavern-frame" content="viewport">` if the page uses `100vh` (otherwise black bars appear), and the frame's localStorage is separate per card and per session. A page meant for stage mode belongs in `data.extensions.dsh_tavern.pages` (up to 8, shown only in stage mode; stage mode makes the director model run two extra times per turn); see the built-in `stage` skill.
 
-Check player-visible content separately from model-visible content: the model does not see a page merely because the player sees it. Pass concise starting context to the model through the card's prompt path (this is not a second required prose greeting); Check the actual request to confirm delivery. A remote page should remain declarative; wizard submission needs validation, confirmation, snapshot, rollback, and safe retry. Route UI implementation to `$sillytavern-embedded-ui` and live host verification to `$sillytavern-runtime-debug`.
+Check player-visible content separately from model-visible content: the model does not see a page merely because the player sees it. Pass concise starting context to the model through the card's prompt path (this is not a second required prose greeting); check the actual request (`model-requests`) to confirm delivery. A remote page should remain declarative; wizard submission needs validation, confirmation, snapshot, rollback, and safe retry. Route page implementation to the built-in `stage` skill and live checks to the built-in `debug-card` skill.
 
 ## 5. Verification checklist
 
 - **Static check**: no leaked sample facts, substantive multi-paragraph scene framing, `{{user}}` portrayal boundaries match user requirements, and intact macros/initialization blocks.
-- **Live host check**: swipe across `first_mes` and `alternate_greetings`, reload with F5, test fresh vs resumed chats, and confirm stored `stat_data` matches assembled prompt context (offline HTML previews do not close host verification).
+- **Live check**: start sessions from `first_mes` and each `alternate_greetings` entry, reload the page, test fresh vs resumed chats, and confirm the stored `stat_data` (read it with `tavern_read_variables`; the foreground model only sees the variable directory, not values) matches what the opening says. `tavern_validate_card` is a static format check only; offline HTML previews do not close live verification.

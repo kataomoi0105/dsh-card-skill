@@ -1,3 +1,5 @@
+> dsh 版改动：卡类型 `mvu_zod` 改为 `mvu`；蓝灯/绿灯改为常驻/非常驻；扫描深度与递归按 dsh 默认。其余无需改动。（原文：upstream/tavern-card-builder/assets/templates/character-design.md）
+
 # Character design worksheet
 
 This optional author-side working view is not a mandatory dossier, worldbook layout,
@@ -14,7 +16,7 @@ Read [character design](../../references/character-design.md),
 ## Scope and sources
 
 - Current request: <organize supplied material / collaborate on ideas / delegated creation / narrow revision>
-- Card type and existing components: <text / mvu_zod / hybrid; existing references>
+- Card type and existing components: <text / mvu (native) / hybrid; existing references>
 - Character and role: <core / supporting NPC; core count is independent of entry count>
 - Confirmed creative direction and protected content: <existing decision references>
 - Materials and current maintained sources: <paths/IDs; distinguish original from generated>
@@ -62,8 +64,8 @@ Current scene/state and private author notes retain their existing owners.
 
 Do not guess a missing stage, reset to the initial stage, hide invalid values in the
 last branch, or create/write variables here. Character profile activation remains
-single-core blue / multiple-core overview blue and details green, scan 2, both
-recursion directions disabled. Conditions and recipient routing do not bypass activation.
+single-core constant / multiple-core constant overview plus non-constant details,
+scan depth 2 (dsh default), recursion off (dsh default). Conditions and recipient routing do not bypass activation.
 
 ## Portrayal diagnosis and optional correction
 

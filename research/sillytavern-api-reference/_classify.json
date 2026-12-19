@@ -1,0 +1,27 @@
+{
+  "skill": "sillytavern-api-reference",
+  "purpose": "核对 SillyTavern、Tavern Helper、STScript、MVU 等接口的准确写法和版本，防止凭记忆乱写函数",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "zh": "接口核对总流程",
+      "class": "C",
+      "reason": "全是 ST / Tavern Helper / STScript / MVU 接口的核对方法，dsh 没有这些接口；对应物是 plugin-api.md 和 tavern-plugin 内置 Skill。对做卡用处小",
+      "output": null
+    },
+    {
+      "path": "references/core-facts.md",
+      "zh": "公开接口导航索引",
+      "class": "C",
+      "reason": "列的是 ST 1.18、Tavern Helper、ST-Prompt-Template 的版本快照与符号表，只对 ST 成立",
+      "output": null
+    },
+    {
+      "path": "references/worldbook-version-verification.md",
+      "zh": "世界书版本核验链",
+      "class": "C",
+      "reason": "逐条核对 ST-Prompt-Template 源码行号和 ST 请求组装，dsh 的世界书走另一套机制（常驻 / 注入 / query_lorebook）",
+      "output": null
+    }
+  ]
+}

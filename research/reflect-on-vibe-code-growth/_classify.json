@@ -1,0 +1,20 @@
+{
+  "skill": "reflect-on-vibe-code-growth",
+  "purpose": "评估用户编程能力网络并保存成长履历（照镜子）。",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "zh": "照镜子入口",
+      "class": "C",
+      "reason": "评估用户 Vibe Code 成长，依赖 node 脚本和 HTML 报告模板，对做卡用处小。",
+      "output": null
+    },
+    {
+      "path": "references/history-recovery.md",
+      "zh": "履历保存中断恢复",
+      "class": "C",
+      "reason": "只讲 save-mirror-record.mjs 的事务恢复，对做卡用处小。",
+      "output": null
+    }
+  ]
+}

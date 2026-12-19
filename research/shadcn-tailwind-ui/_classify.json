@@ -1,0 +1,27 @@
+{
+  "skill": "shadcn-tailwind-ui",
+  "purpose": "在 React 项目里用 shadcn/ui 和 Tailwind 做可访问的界面",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "zh": "shadcn+Tailwind 总入口",
+      "class": "C",
+      "reason": "面向 React/Vite/Next 工程与 npm、shadcn CLI；dsh 卡内页面在 iframe 里，契约要求不依赖外部网络（page-contract.md:217），CDN 和打包产物都不能直接用；对做卡用处小",
+      "output": null
+    },
+    {
+      "path": "references/react-ui-checklist.md",
+      "zh": "React 界面清单",
+      "class": "C",
+      "reason": "React/Tailwind 工程检查清单，只有无障碍、响应式几条通用；对做卡用处小",
+      "output": null
+    },
+    {
+      "path": "references/provenance.md",
+      "zh": "来源说明",
+      "class": "C",
+      "reason": "授权来源说明，不进 dsh 版；对做卡用处小",
+      "output": null
+    }
+  ]
+}

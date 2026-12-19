@@ -1,0 +1,13 @@
+{
+  "skill": "worldbook-design-and-writing",
+  "purpose": "单独设计、拆分、审查和写世界书：先想清模型在场景里要做什么判断，再选最简单的加载方式，并给出条目正文的写法规则。",
+  "files": [
+    { "path": "SKILL.md", "zh": "世界书设计与写作（入口）", "class": "B", "reason": "工作流想法成立，但蓝绿灯、四条状态套件、outline.py、manifest 和一整张指向不存在 Skill 的所有权表都要换成 dsh 说法", "output": "research/worldbook-design-and-writing/SKILL.md" },
+    { "path": "references/planning-and-loading.md", "zh": "规划范围与加载方式", "class": "B", "reason": "规模与一实体一条的想法通用，但加载机制（蓝绿灯、控制器、EJS 外层可达性、扫描与递归）在 dsh 里换了，需要重写决策树并让用户拍板", "output": "research/worldbook-design-and-writing/references/planning-and-loading.md" },
+    { "path": "references/writing-contracts.md", "zh": "条目正文写法契约", "class": "A", "reason": "讲怎么把规则、例外、知情边界写清，跟平台无关；只需把蓝/绿灯换成常驻/关键词触发", "output": "skills/worldbook-design-and-writing/references/writing-contracts.md" },
+    { "path": "references/examples.md", "zh": "世界书设计示例", "class": "B", "reason": "含控制器、stat_data 优先级、registry 目标等 ST 机制的示例，要逐例判断留删；写法类示例可保留", "output": "research/worldbook-design-and-writing/references/examples.md" },
+    { "path": "references/first-card-outline.md", "zh": "从一句话想法到世界书大纲", "class": "B", "reason": "先画大纲的方法成立，但四条变量套件、outline.py、蓝绿灯标注、text/mvu_zod 项目类型要换成 dsh 的 <initvar> + [mvu_update]", "output": "research/worldbook-design-and-writing/references/first-card-outline.md" },
+    { "path": "references/behavioral-validation.md", "zh": "世界书行为对比（可选实验）", "class": "A", "reason": "A/B 对比实验的方法与平台无关，只改了抓真实请求的一句和去掉 ST 专属 fixture 文件的说明；整体是可选，对做卡用处较小", "output": "skills/worldbook-design-and-writing/references/behavioral-validation.md" },
+    { "path": "references/research-sources.md", "zh": "研究来源与限制", "class": "A", "reason": "是文献出处清单，跟平台无关；只把 ST 文档指引换成 dsh 内置世界书规范；对做卡用处小", "output": "skills/worldbook-design-and-writing/references/research-sources.md" }
+  ]
+}

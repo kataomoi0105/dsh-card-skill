@@ -1,5 +1,18 @@
 # creative-authority 评估稿（创作决定记录与跨会话续接）
 
+> B 类 · 原文：upstream/tavern-card-builder/references/creative-authority.md（19 行，英文）
+
+## 一页看懂
+- **这是做什么的**：一张卡要做好几次对话，需要记住「人拍板的东西」，下次说「继续」时不重新问、不把否决过的方案又提出来。
+- **它怎么做到的**：在项目根放一份 `NEXT.md`，记已定、待定、明确不要、做到哪、下一步；续接时先读文件再动手。
+- **在 dsh 里差在哪**：dsh 没有对应物：卡片模式的 `tavern_memory` 只记改卡偏好和修复经验，明确排除人设；卡的 `creator_notes` 会被自动写署名并随卡导出，不适合放未定方案。
+- **建议怎么改**：记录写成资源目录 `materials/<卡名>-决定记录.md`，Skill 里写明「开工先读」；状态沿用已定 / 提议 / 否决等叫法。
+- **要你决定的**：
+  1. 记录放 `materials/` 这个位置可以吗？（备选：`tavern_memory`、`creator_notes`，都有问题。）
+  2. 新会话里 Agent 会不会真按 Skill 先读这份文件，要装好后开两次会话才能验证。
+
+---
+
 > 状态：草稿，等用户 review
 > 原文：`upstream/tavern-card-builder/references/creative-authority.md`（19 行，英文）
 

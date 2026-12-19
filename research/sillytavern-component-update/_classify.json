@@ -1,0 +1,27 @@
+{
+  "skill": "sillytavern-component-update",
+  "purpose": "只改卡里一个零件（正则、脚本、世界书）时的最小改动与交付边界。",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "zh": "入口",
+      "class": "C",
+      "reason": "主体是 tw_card.py export-item 与 TW 内部 Skill 交接；有用的\"最小改动\"原则已在合同稿里处理",
+      "output": null
+    },
+    {
+      "path": "references/component-update-contract.md",
+      "zh": "组件更新合同",
+      "class": "B",
+      "reason": "最小改动、保留未知字段等原则适用，但 dsh 直接改卡文件，没有导出单件 JSON 与 full-card 交接",
+      "output": "research/sillytavern-component-update/references/component-update-contract.md"
+    },
+    {
+      "path": "references/importable-formats.md",
+      "zh": "可导入组件格式",
+      "class": "B",
+      "reason": "正则与 Tavern Helper 脚本的字段形状 dsh 基本兼容，需逐项对照后改成 dsh 说法",
+      "output": "research/sillytavern-component-update/references/importable-formats.md"
+    }
+  ]
+}

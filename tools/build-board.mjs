@@ -79,7 +79,8 @@ for (const f of files) {
 }
 
 const today = new Date().toLocaleDateString('sv-SE')
-const data = JSON.stringify({ updated: today, skills, files }).replace(/</g, '\\u003c')
+const decisions = read(rel('research', '_decisions.md')) || ''
+const data = JSON.stringify({ updated: today, skills, files, decisions }).replace(/</g, '\\u003c')
 const template = readFileSync(rel('tools', 'board-template.html'), 'utf8')
 if (!template.includes('/*__DATA__*/null')) { console.error('board-template.html 缺少数据占位符'); process.exit(1) }
 writeFileSync(rel('board.html'), template.replace('/*__DATA__*/null', () => data))

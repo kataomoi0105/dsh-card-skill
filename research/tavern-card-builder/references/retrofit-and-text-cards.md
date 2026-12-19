@@ -1,5 +1,18 @@
 # retrofit-and-text-cards 评估稿（改旧卡与纯文字状态）
 
+> B 类 · 原文：upstream/tavern-card-builder/references/retrofit-and-text-cards.md（49 行，英文）
+
+## 一页看懂
+- **这是做什么的**：改别人（或自己以前）做的卡时不把它改坏：先只读检查，先问清是延续原作还是二创，再动手。
+- **它怎么做到的**：用 `tw_card.py inspect/unpack` 看结构，原文件留底，在副本上先做一个小改动，新局和旧存档分开测；不装脚本的卡用「文字状态块」记状态。
+- **在 dsh 里差在哪**：dsh 的只读检查有 `tavern_read_card`、`tavern_mvu_overview`，复制有 `tavern_copy_card`；但没有「延续 vs 二创」这个问题（内置 Skill 里搜不到）；`edit-card` 局部修改不自动复制。
+- **建议怎么改**：搬「延续 vs 二创先问清、列锚点」「二创先用 `tavern_copy_card` 建副本」「对照口吻和开场前提」「文字状态块的写法」；`tw_card.py` 那些步骤删掉。
+- **要你决定的**：
+  1. 每次改旧卡都先问一句「延续还是二创」，可以吗？
+  2. 确定二创且要大改人物时，要求先建副本，可以吗？
+
+---
+
 > 状态：草稿，等用户 review
 > 原文：`upstream/tavern-card-builder/references/retrofit-and-text-cards.md`（49 行，英文）
 

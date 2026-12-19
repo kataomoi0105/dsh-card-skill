@@ -1,3 +1,5 @@
+> dsh 版改动：示例里的 `recipient` 由 `plot-model` 改为 `foreground`（dsh 的前台模型），其余是方法，无需改动。（原文：upstream/tavern-card-builder/references/material-provenance.md）
+
 # Material-to-entry provenance
 
 Long source material is evidence, not automatically canonical card content. Build a trace from source fragments to claims and only then to target entries.
@@ -53,7 +55,7 @@ Allowed claim states are `extracted`, `proposed`, `confirmed`, `rejected`, and `
   "title": "Stable entry title",
   "claimIds": ["CLM-001"],
   "status": "planned",
-  "recipient": "plot-model",
+  "recipient": "foreground",
   "sourcePath": "source/worldbook/entry.md",
   "acceptanceIds": ["ACC-001"]
 }
@@ -67,7 +69,7 @@ Before authoring an entry, verify:
 
 1. Does every nontrivial claim name at least one source fragment or an explicit driver decision?
 2. Is the claim atomic enough to reject without rejecting unrelated facts?
-3. Does the target entry have one clear model/runtime owner?
+3. Does the target entry have one clear model/runtime owner (foreground model, background settlement model, or neither)?
 4. Are inferred bridges labeled as inference rather than quoted fact?
 5. Can the entry be regenerated without rereading the entire source corpus?
 6. Does review prove fidelity, contradictions, omissions, privacy, and prompt budget separately?

@@ -1,5 +1,18 @@
 # lorebook-and-prompts 研究稿（世界书接入与收件人路由）
 
+> B 类 · 原文：upstream/tavern-card-builder/references/lorebook-and-prompts.md（71 行，英文）
+
+## 一页看懂
+- **这是做什么的**：世界书条目什么时候发给模型、发给谁：单人卡人物常驻，多人卡怎么配，变量规则别发给写正文的模型。
+- **它怎么做到的**：蓝灯（常驻）绿灯（关键词）、`scan_depth = 2`、关闭递归，用 `[mvu_plot]` / `[mvu_update]` 前缀决定收件人，再配条件 CoT 模块。
+- **在 dsh 里差在哪**：dsh 的条目有四种到达方式（常驻、关键词自动注入最多 5 条、模型 `query_lorebook` 自查、动态常驻）；没有 `[mvu_plot]`；`[mvu_update]` 只给后台，`[mvu_code]` 不进任何提示词；前缀必须写在标题最前面。
+- **建议怎么改**：重写成 dsh 四种到达方式的小表；人物档案配法保留（单人全常驻，多人总览常驻 + 档案按需）；收件人路由换成 dsh 三类前缀；原文 CoT 一节删掉（归 cot 那份）。
+- **要你决定的**：
+  1. 多人卡配角档案：「总览常驻 + 档案靠模型自查」和「全常驻」哪个好，代码查不出来，要找一张 3 人以上的卡试玩。
+  2. 内置 `worldbook-entries.md` 里「一个宏就变动态」的说法比代码旧，要不要向 dsh-tavern 上游反馈？（我们不改内置文件。）
+
+---
+
 > 状态：草稿，等用户 review
 > 原文：TavernWeave `skills/tavern-card-builder/references/lorebook-and-prompts.md`（commit e39a6f7，71 行，英文），搭配模板 `assets/templates/worldbook-design.md`（124 行）
 > 参考：flizzywine/dshcard-linwei（林微 v2.0）的 `README.md`「由程序控制后台变量更新条目的开关」「由程序动态开关世界书条目」两节、`MVU-PROTOTYPE.md` 第 3 节

@@ -1,0 +1,12 @@
+{
+  "skill": "consult-tavernweave-library",
+  "purpose": "ST 前端工程指南（C1–C6 段）：在 SillyTavern 里用酒馆助手做状态栏、HTML 美化、同层前端、数据库表格、独立前端",
+  "files": [
+    { "path": "references/st-guides/C1_前端基础-TavernHelper与iframe.md", "zh": "前端基础：酒馆助手与 iframe", "class": "B", "reason": "目的成立，dsh 导出了大部分同名 Helper 函数，但宿主 DOM、window.SillyTavern、Zod/MagVarUpdate 部分不同，要标出哪些有哪些没有", "output": "research/consult-tavernweave-library/references/st-guides/C1_前端基础-TavernHelper与iframe.md" },
+    { "path": "references/st-guides/C2_前端应用-状态栏与控制中心.md", "zh": "状态栏与控制中心", "class": "B", "reason": "状态栏读变量+监听更新在 dsh 成立（<mvu-status/> 面板），入口/外壳（魔杖、window.parent）要换成舞台页", "output": "research/consult-tavernweave-library/references/st-guides/C2_前端应用-状态栏与控制中心.md" },
+    { "path": "references/st-guides/C3_HTML美化与CSS.md", "zh": "HTML 美化与 CSS", "class": "B", "reason": "通用 CSS 半可直接用，ST 的 DOMPurify/custom- 前缀半不适用，且 dsh 有自己的 iframe 渲染约束；建议拆分，需用户拍板", "output": "research/consult-tavernweave-library/references/st-guides/C3_HTML美化与CSS.md" },
+    { "path": "references/st-guides/C4_数据库表格模板.md", "zh": "数据库表格模板（SP·数据库）", "class": "C", "reason": "整册讲 ST 第三方扩展 AlbusKen shujuku（SP·数据库）的表格变量方案；dsh 里没有这个扩展（app 目录搜不到），也不用二维表做变量，dsh 用原生 MVU / dsh.rules", "output": null },
+    { "path": "references/st-guides/C5_同层前端.md", "zh": "同层前端", "class": "B", "reason": "目的（整局在自己画面里完成）在 dsh 成立，但 dsh 有舞台页/开局页等官方做法，首楼同层的实现要重想，要用户决定是否保留", "output": "research/consult-tavernweave-library/references/st-guides/C5_同层前端.md" },
+    { "path": "references/st-guides/C6_独立前端.md", "zh": "独立前端（Web/App/PC 产品化）", "class": "C", "reason": "讲的是完全脱离 ST 的独立产品（自带 Prompt 编译器、模型网关、存档），不是在 dsh 里做卡；对做 dsh 卡用处小，留到最后", "output": null }
+  ]
+}

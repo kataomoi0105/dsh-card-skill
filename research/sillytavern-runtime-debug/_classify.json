@@ -1,0 +1,27 @@
+{
+  "skill": "sillytavern-runtime-debug",
+  "purpose": "在真实 SillyTavern 里复现、取证、分层定位卡的问题并用证据收尾",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "zh": "真实运行环境排查",
+      "class": "B",
+      "reason": "排查方法（分层、一次一个动作、证据收尾）成立且 debug-card 已覆盖大半；浏览器驱动、实时重载、OCE、Zod 加载器是 ST 专属。对做卡有用但需压缩",
+      "output": "research/sillytavern-runtime-debug/SKILL.md"
+    },
+    {
+      "path": "references/oce-lan-pin-debug.md",
+      "zh": "OCE 电脑诊断台与同网配对",
+      "class": "C",
+      "reason": "ST-Overclocking Engine 0.6.0 的专属控制台和 6 位配对码，dsh 没有",
+      "output": null
+    },
+    {
+      "path": "references/worldbook-isolated-runtime-checks.md",
+      "zh": "世界书最小隔离验证",
+      "class": "B",
+      "reason": "「隔离、证明最终请求、预期与实测分开」成立；dsh 有 worldbook / request 层可取证，但用例要改成 dsh 的机制",
+      "output": "research/sillytavern-runtime-debug/references/worldbook-isolated-runtime-checks.md"
+    }
+  ]
+}

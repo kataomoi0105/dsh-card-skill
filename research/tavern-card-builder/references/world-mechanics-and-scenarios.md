@@ -1,5 +1,18 @@
 # world-mechanics-and-scenarios 研究稿（世界法则与剧情幕）
 
+> B 类 · 原文：upstream/tavern-card-builder/references/world-mechanics-and-scenarios.md（77 行，英文）
+
+## 一页看懂
+- **这是做什么的**：长篇剧情卡要有硬规矩和真实后果，又让玩家能跟原作也能乱逛，「现在演到哪一幕」只由一处说了算。
+- **它怎么做到的**：用 MVU 变量记当前篇和幕，条目用 EJS 只读这个变量；记「分歧」（玩家改了哪段原作）；规则写成「变量写、EJS 只读，不扫聊天正文」。
+- **在 dsh 里差在哪**：dsh 有三条可选路：普通 MVU + 常驻 EJS、剧本绑定（`script-play`）、剧情图（Story Graph，默认关，要环境变量）；`$meta.limits` 拦不住「跳章 / 倒退」，只能写在 `[mvu_update]` 里靠后台模型守。
+- **建议怎么改**：保留世界法则与单向边界的写法，加一张「按玩法选载体」的判断表；沙盒优先，章节只做成可选，不锁选项。
+- **要你决定的**：
+  1. 要不要把「定幕 / 章节」当默认推荐？按你的偏好，建议只在用户要跟原作走时才写，且不锁选项。
+  2. 剧情图是实验功能，要不要开（环境变量 `DSH_TAVERN_STORY_GRAPH=1`）？
+
+---
+
 > 状态：草稿，等用户 review
 > 原文：TavernWeave `skills/tavern-card-builder/references/world-mechanics-and-scenarios.md`（77 行，英文，例子是《斗罗大陆》）
 > 参考：flizzywine/dshcard-linwei（林微 v2.0）的 `README.md`「时间系统」「日程系统」「关系阶段与剧情任务」、`MVU-PROTOTYPE.md` 第 2–3 节、`mvu-plugin/controller.mjs`、`mvu-plugin/appointments.mjs`

@@ -1,0 +1,27 @@
+{
+  "skill": "sillytavern-render-regex-pipeline",
+  "purpose": "给正则规则写可重复的测试，说明每条规则在哪个阶段命中或被跳过",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "zh": "正则渲染流水线",
+      "class": "B",
+      "reason": "目的成立（改正则前先判定阶段），但依赖的三个脚本不存在；dsh 有自己的引擎、预览和 debug-card 对照，且标志位行为有差异",
+      "output": "research/sillytavern-render-regex-pipeline/SKILL.md"
+    },
+    {
+      "path": "references/tavern-regex-contract.md",
+      "zh": "正则字段与标志合同",
+      "class": "B",
+      "reason": "字段名与 dsh 基本一致，接近 A；但「两个标志都关」的行为不同，且 dsh 有替换串和宏替换的额外规则",
+      "output": "research/sillytavern-render-regex-pipeline/references/tavern-regex-contract.md"
+    },
+    {
+      "path": "references/render-stages.md",
+      "zh": "离线与宿主阶段边界",
+      "class": "C",
+      "reason": "主要讲 TW 离线 runner 能证明什么、fixture JSON 格式，全部依附于不存在的脚本",
+      "output": null
+    }
+  ]
+}

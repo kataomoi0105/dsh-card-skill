@@ -1,0 +1,34 @@
+{
+  "skill": "rolecard-workshop-ops",
+  "purpose": "运维一个『角色卡工坊』网站（静态目录、包网关、对象存储、OAuth、审核、反向代理）的诊断与部署",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "zh": "工坊运维总入口",
+      "class": "C",
+      "reason": "ST 角色卡工坊网站的服务器运维部署，dsh 没有对应的工坊服务；对做卡用处小",
+      "output": null
+    },
+    {
+      "path": "references/architecture-and-contracts.md",
+      "zh": "架构与接口合同",
+      "class": "C",
+      "reason": "工坊网关/存储/OAuth 的接口契约，dsh 无此服务；对做卡用处小",
+      "output": null
+    },
+    {
+      "path": "references/operations-and-security.md",
+      "zh": "运维与安全门",
+      "class": "C",
+      "reason": "CORS、反向代理、部署回滚等服务器运维，与做卡无关；对做卡用处小",
+      "output": null
+    },
+    {
+      "path": "references/provenance.md",
+      "zh": "来源说明",
+      "class": "C",
+      "reason": "公开衍生品的版权边界说明，不进 dsh 版；对做卡用处小",
+      "output": null
+    }
+  ]
+}

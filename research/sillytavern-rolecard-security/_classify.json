@@ -1,0 +1,27 @@
+{
+  "skill": "sillytavern-rolecard-security",
+  "purpose": "在导入或发布前只读审查人物卡里的危险写法（执行代码、远程脚本、乱发消息、密钥、卡死正则）",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "zh": "人物卡安全审查",
+      "class": "B",
+      "reason": "目的在 dsh 同样成立（dsh 的卡能带 HTML、EJS、舞台页、插件）；扫描脚本不存在，且 dsh 有受信任 / 不受信任两档 iframe",
+      "output": "research/sillytavern-rolecard-security/SKILL.md"
+    },
+    {
+      "path": "references/rolecard-threat-model.md",
+      "zh": "人物卡威胁模型",
+      "class": "B",
+      "reason": "信任边界和七族规则是通用的 Web 风险，但名词要换成 dsh 的（卡包插件、会话信任档位、无 CDN）",
+      "output": "research/sillytavern-rolecard-security/references/rolecard-threat-model.md"
+    },
+    {
+      "path": "references/security-findings-contract.md",
+      "zh": "发现报告格式与严重度",
+      "class": "A",
+      "reason": "严重度、处置分类、报告格式平台无关，只加一段说明脚本不存在",
+      "output": "skills/sillytavern-rolecard-security/references/security-findings-contract.md"
+    }
+  ]
+}

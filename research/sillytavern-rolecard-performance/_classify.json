@@ -1,0 +1,34 @@
+{
+  "skill": "sillytavern-rolecard-performance",
+  "purpose": "量化大卡为什么重，设预算，在不乱删内容的前提下找最小优化方案",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "zh": "人物卡性能审计",
+      "class": "C",
+      "reason": "流程围绕 TW 的测量、预算、运行样本三个脚本和 ST 的 OCE 控制台；有用的原则已在 static-budget-contract 的 B 稿里收。对做卡用处小",
+      "output": null
+    },
+    {
+      "path": "references/runtime-sampling.md",
+      "zh": "运行时采样合同",
+      "class": "C",
+      "reason": "要在真实 ST 浏览器里采集渲染耗时的样本格式，dsh 的 Agent 没有浏览器",
+      "output": null
+    },
+    {
+      "path": "references/static-budget-contract.md",
+      "zh": "静态体积预算",
+      "class": "B",
+      "reason": "「先查归属、可逆小改、不乱删」成立；但指标要改成 dsh 的固定成本（常驻条目、动态条目渲染），脚本没有",
+      "output": "research/sillytavern-rolecard-performance/references/static-budget-contract.md"
+    },
+    {
+      "path": "references/worldbook-output-budget.md",
+      "zh": "世界书输出预算",
+      "class": "B",
+      "reason": "去重、预算舍弃、只读投影的原则成立；dsh 有自带的 8192 / 5 条硬规则，机制不同",
+      "output": "research/sillytavern-rolecard-performance/references/worldbook-output-budget.md"
+    }
+  ]
+}

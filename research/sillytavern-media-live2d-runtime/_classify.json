@@ -1,0 +1,27 @@
+{
+  "skill": "sillytavern-media-live2d-runtime",
+  "purpose": "规划卡里的音频、图片、视频、Live2D 素材：来源、预加载、后备、清理。",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "zh": "入口",
+      "class": "B",
+      "reason": "dsh 用内置舞台素材包代替卡脚本管理，需改为指向 stage Skill，仅保留通用原则",
+      "output": "research/sillytavern-media-live2d-runtime/SKILL.md"
+    },
+    {
+      "path": "references/media-manifest-contract.md",
+      "zh": "素材清单约定",
+      "class": "B",
+      "reason": "id/来源/授权原则适用，字段与音频通道、Live2D 声明方式与 dsh 不同",
+      "output": "research/sillytavern-media-live2d-runtime/references/media-manifest-contract.md"
+    },
+    {
+      "path": "references/audio-and-live2d-lifecycle.md",
+      "zh": "音频与 Live2D 生命周期",
+      "class": "B",
+      "reason": "成对清理原则适用于卡自带页面，但音频/Live2D 生命周期在 dsh 由舞台管，事件与接口都不同",
+      "output": "research/sillytavern-media-live2d-runtime/references/audio-and-live2d-lifecycle.md"
+    }
+  ]
+}

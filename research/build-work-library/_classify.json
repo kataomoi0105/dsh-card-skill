@@ -1,0 +1,34 @@
+{
+  "skill": "build-work-library",
+  "purpose": "把原作小说、网页和参考图整理成可回查出处的二创资料库，分清原作/同人和剧透阶段。",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "zh": "资料库总入口",
+      "class": "B",
+      "reason": "目的与 dsh 的「参考资料书 / 回查出处」做法一致，但实现靠 Python 脚本、JSONL、SQLite，要换成参考资料书条目；引文冻结等能力要降级，需用户接受。",
+      "output": "research/build-work-library/SKILL.md"
+    },
+    {
+      "path": "references/research-and-media.md",
+      "zh": "联网与文图采集",
+      "class": "A",
+      "reason": "讲怎么登记来源、不混版本、图要真看过，是方法；只需把脚本工具说法换成口语。",
+      "output": "skills/build-work-library/references/research-and-media.md"
+    },
+    {
+      "path": "references/data-and-commands.md",
+      "zh": "资料格式与命令",
+      "class": "C",
+      "reason": "几乎全是 work_library.py 命令、SQLite、JSONL 格式，dsh 不用；唯一可借的「从资料到提示规格」一节依附于 blueprint，随后处理。",
+      "output": null
+    },
+    {
+      "path": "references/batching-and-routing.md",
+      "zh": "采样、分工与有界长任务",
+      "class": "C",
+      "reason": "讲 token 计量、批次账本、子代理分工，dsh 无对应机制；对做卡用处小。",
+      "output": null
+    }
+  ]
+}

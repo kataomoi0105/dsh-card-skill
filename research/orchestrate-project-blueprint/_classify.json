@@ -1,0 +1,125 @@
+{
+  "skill": "orchestrate-project-blueprint",
+  "purpose": "把模糊想法收束成总设计案、第一版合同、蓝图和续接文件，防止长任务越做越大（另附提示词规格整理方法）",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "zh": "脑暴模式总入口",
+      "class": "B",
+      "reason": "方法骨架在 dsh 成立，但绑了 TW 兄弟 skill、Soul 联席、进度画板脚本，要决定留哪些、换成哪些 dsh 内置 skill",
+      "output": "research/orchestrate-project-blueprint/SKILL.md"
+    },
+    {
+      "path": "references/brainstorm-protocol.md",
+      "zh": "脑暴协议",
+      "class": "A",
+      "reason": "一轮只推一个方向、四态决策账本，纯方法，与平台无关",
+      "output": "skills/orchestrate-project-blueprint/references/brainstorm-protocol.md"
+    },
+    {
+      "path": "references/first-version-contract.md",
+      "zh": "第一版合同",
+      "class": "A",
+      "reason": "四象限（核心骨架/首个可玩版/后续/暂存）是通用写法，无平台依赖",
+      "output": "skills/orchestrate-project-blueprint/references/first-version-contract.md"
+    },
+    {
+      "path": "references/legacy-reuse.md",
+      "zh": "旧作复用协议",
+      "class": "A",
+      "reason": "复用/改造/仅参考/拒绝的登记方法，通用",
+      "output": "skills/orchestrate-project-blueprint/references/legacy-reuse.md"
+    },
+    {
+      "path": "references/prompt-spec-contract.md",
+      "zh": "提示规格与样例归纳",
+      "class": "A",
+      "reason": "把要求或样例整理成可检查的提示词规格，通用方法；仅删两行 TW 测试标记",
+      "output": "skills/orchestrate-project-blueprint/references/prompt-spec-contract.md"
+    },
+    {
+      "path": "references/frontend-fit.md",
+      "zh": "前端承载面适配门",
+      "class": "B",
+      "reason": "目的在 dsh 成立，但承载面选项要换成 dsh 的消息 HTML / 面板 / 舞台页，并补不能联网的限制",
+      "output": "research/orchestrate-project-blueprint/references/frontend-fit.md"
+    },
+    {
+      "path": "references/soul-ensemble.md",
+      "zh": "Soul 三席联席",
+      "class": "C",
+      "reason": "TW 作者的三人设审查视角，依赖 $activate-tavernweave-soul；对做卡用处小，与克劳蒂亚人设重叠",
+      "output": null
+    },
+    {
+      "path": "references/progress-board.md",
+      "zh": "项目进度画板",
+      "class": "C",
+      "reason": "依赖 tw-progress 标记和 project-board.mjs 脚本，dsh 没有；对做卡用处小",
+      "output": null
+    },
+    {
+      "path": "references/blueprint-scaling.md",
+      "zh": "蓝图体量与权威链",
+      "class": "C",
+      "reason": "三档蓝图规模，面向跨模块软件工程；对做卡用处小",
+      "output": null
+    },
+    {
+      "path": "references/anti-fractal-execution.md",
+      "zh": "反递归执行合同",
+      "class": "C",
+      "reason": "约束蓝图执行期不增殖子蓝图，依附蓝图台账体系；对做卡用处小",
+      "output": null
+    },
+    {
+      "path": "references/autonomy-and-gates.md",
+      "zh": "自治边界与证据门",
+      "class": "C",
+      "reason": "『按蓝图开跑』授权范围与四类证据，依附蓝图体系和 Git/部署流程；对做卡用处小",
+      "output": null
+    },
+    {
+      "path": "assets/templates/blueprint-index.md",
+      "zh": "蓝图集索引模板",
+      "class": "C",
+      "reason": "TW 蓝图台账模板（tavernweave schema）；对做卡用处小",
+      "output": null
+    },
+    {
+      "path": "assets/templates/domain-blueprint.md",
+      "zh": "领域蓝图模板",
+      "class": "C",
+      "reason": "TW 蓝图台账模板；对做卡用处小",
+      "output": null
+    },
+    {
+      "path": "assets/templates/implementation-blueprint.md",
+      "zh": "实现步骤蓝图模板",
+      "class": "C",
+      "reason": "TW 蓝图台账模板；对做卡用处小",
+      "output": null
+    },
+    {
+      "path": "assets/templates/next.md",
+      "zh": "NEXT 续接文件模板",
+      "class": "C",
+      "reason": "TW 续接文件模板，含进度画板来源；工作台是否能写这类文件未确认；对做卡用处小",
+      "output": null
+    },
+    {
+      "path": "assets/templates/phase-contract.md",
+      "zh": "阶段合同模板",
+      "class": "C",
+      "reason": "TW 蓝图台账模板；对做卡用处小",
+      "output": null
+    },
+    {
+      "path": "assets/templates/total-design.md",
+      "zh": "总设计案模板",
+      "class": "C",
+      "reason": "TW 蓝图台账模板，含画板范围块；对做卡用处小",
+      "output": null
+    }
+  ]
+}
