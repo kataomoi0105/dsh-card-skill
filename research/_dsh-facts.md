@@ -10,7 +10,8 @@
 - 用户 Skill：一个文件夹，`SKILL.md`（frontmatter：name、description，可选 metadata.tavern.purpose）+ `references/*.md`，只能打包 Markdown（`SK\create-skill\SKILL.md:29`）。装在 `DATA\skills\<name>\`。
 - 用户 Skill 默认可以被用户手动调用（frontmatter `user-invocable: false` 才关；`/skill` 调用路径见 `TP\lib\domain\play-skill-context.js:58-69`、`TP\lib\domain\tavern-skills.js:225`）。但没有「自定义斜杠命令带参数」这种机制，`/soul on` 这类口令要靠 Skill 正文里约定的说法。
 - 卡片工作台 Agent 有文件工具 `read` / `edit` / `write`（要绝对路径，资源根目录下）和终端（从资源目录启动），所以能在 `DATA\resources\materials\` 等处写任意 md 文件（`TP\prompts\card-workspace.md:4-6`）。
-- 后台 agent 任务有联网工具 `web_search`，开了 web_fetch 时还有 `web_fetch`（`TP\lib\background-agent-task.js:444-449`）。前台游玩模型没有。
+- 联网：卡片工作台（card 模式）固定有 `web_search`、`web_fetch`、终端、文件工具、`skill`、`tavern_read_skill_reference`、`tavern_save_skill`（`TP\lib\domain\turn-orchestration.js:1161`）。后台 agent 任务有 `web_search`（开了 web_fetch 时还有 `web_fetch`，`TP\lib\background-agent-task.js:444-449`）。前台游玩模型要本局开「联网搜索」才有（`TP\lib\domain\play-request-policy.js:14`、`foreground-tools.js:38`）。
+- AI 怎么看到 Skill：先只拿到目录 `<available_skills>`，每个 Skill 一行「名字: 说明」，判断用得上才打开全文（`TP\lib\domain\play-skill-context.js:38-39`）。所以我们的 Skill 和内置 Skill 说明重叠时，AI 可能挑错。
 - 安全：dsh 默认受信任会话（`trustedCardMode` 默认开），卡页面同源、没有 sandbox、能访问 `parent`（`SK\stage\references\page-contract.md:214-215`）；含 `plugins/` 的 `.dshcard` 在本机运行，权限和普通插件一样（`SK\tavern-plugin\references\plugin-api.md:106`）。审别人的卡要当作可执行程序看。
 - 正则两个作用标志都没开时，dsh 在显示层和提示词层都应用（`TP\lib\domain\tavern-regex-engine.js:98-99`），跟 ST 说法不同。关键词注入只从非常驻条目里选（`TP\lib\domain\worldbook-recall.js:440,454`）。
 - dsh 没有可用的 HTML 清理器：helper 里的 `DOMPurify.sanitize` 只是占位，原样返回字符串（`TP\packages\dsh-tavern-STcontext\lib\helper-browser.mjs:121`）。卡内前端显示模型或玩家写的文字，一律用 textContent 或自己转义。
@@ -40,7 +41,7 @@
 - 舞台页面：`data.extensions.dsh_tavern.pages`（最多 8 个），只在舞台模式显示。开舞台后导演模型每轮额外跑两次。
 - 卡的 mod 开关必须是字符串 "on"/"off"，写布尔值会导致每轮失败。
 - 开局时选中的开场会立刻存成第 0 楼；开场页里的 slash 命令只接受 `/send … | /trigger`。
-- 插件：`.dshcard` 卡包可带 JS 插件；`registerMvuController`、`registerWorldbookGate` 等接口在 `TP\lib\plugin-api.js`，只给插件用。程序型卡见 `SK\card-to-program-driven`、林微卡（flizzywine/dshcard-linwei）。
+- 插件：`.dshcard` 卡包可带 JS 插件；`registerMvuController`、`registerWorldbookGate` 等接口在 `TP\lib\plugin-api.js`，只给插件用（`plugin-api.js:867` 起）。**没有任何内置 Skill 写到 `registerMvuController`、`registerWorldbookGate`、`[mvu_code]`**；`SK\card-to-program-driven` 走的是另一条路（gameMode 服务端引擎 + `registerGameModeView` + `tavern_pack_dshcard`）。这三样目前只能看代码和林微卡（flizzywine/dshcard-linwei）。
 - 「剧情图」Story Graph v1 存在但默认关，要环境变量 `DSH_TAVERN_STORY_GRAPH=1`（`TP\lib\index.js:888`）。
 
 ## 提示词与模型
