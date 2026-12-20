@@ -81,7 +81,8 @@ for (const f of files) {
 const today = new Date().toLocaleDateString('sv-SE')
 const decisions = read(rel('research', '_decisions.md')) || ''
 const flow = read(rel('research', '_flow-hp.md')) || ''
-const data = JSON.stringify({ updated: today, skills, files, decisions, flow }).replace(/</g, '\\u003c')
+const api = read(rel('research', '_dsh-interfaces.md')) || ''
+const data = JSON.stringify({ updated: today, skills, files, decisions, flow, api }).replace(/</g, '\\u003c')
 const template = readFileSync(rel('tools', 'board-template.html'), 'utf8')
 if (!template.includes('/*__DATA__*/null')) { console.error('board-template.html 缺少数据占位符'); process.exit(1) }
 writeFileSync(rel('board.html'), template.replace('/*__DATA__*/null', () => data))

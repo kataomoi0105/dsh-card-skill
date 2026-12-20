@@ -24,7 +24,8 @@
 - 非常驻纯文字条目：不整篇占上下文，前台模型用 `query_lorebook`（read / search / list）按需查。
 - 关键词命中的非常驻静态条目：按相关性最多自动注入 5 条，注入预算 8192，每轮最多查 20 次；其余命中的只给标题提醒。扫描深度默认 2，递归默认关；开场白不参与关键词扫描。
 - 带 EJS / 宏 / 脚本的是动态条目：常驻 + EJS =「动态常驻」，每次请求渲染；非常驻 + EJS 要关键词命中才渲染并占注入名额，`query_lorebook` 读到的是最近一次渲染的快照，可能过时。只含 `{{user}}`/`{{char}}` 的条目按静态处理（开局时换成本局名字）。依据 `TP\lib\domain\worldbook-entry-classification.js`。内置 `SK\create-card\references\worldbook-entries.md` 说 `{{user}}` 会让条目变动态，比代码旧。
-- 条目通道 channel：auto / prefix / tail（`TP\lib\domain\worldbook-channel.js`）。ST 的 position/depth/order、蓝灯绿灯、sticky/cooldown 没有一一对应。
+- 条目通道 channel：auto / prefix / tail（`TP\lib\domain\worldbook-channel.js`）。
+- 触发判断照 ST 做（主/次关键词四种逻辑、组、递归、扫描深度、大小写、整词）；ST 的 `position`/`depth` 只用来分组排序，不真的插到那一层；`probability`、`sticky`、`cooldown`、`delay`、`vectorized` 读进来但不生效。单个汉字的关键词前后要是标点或空格才命中（实测）。逐条对照和出处见 `research\_dsh-interfaces.md` 第 2 块。
 - 写法规范：标题「类别·名称」，别名写进正文（搜索只认原字），资料多时加常驻「资料索引」（`SK\create-card\references\worldbook-entries.md`）。
 
 ## MVU（原生）
